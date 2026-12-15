@@ -118,3 +118,85 @@ main.wrap{padding-block:16px 28px}
 @media(max-width:355px){.mast h1 span{display:none}.mainTabs button{font-size:11px}}
 
 #compareLive[hidden]+small{display:none}
+
+/* Entrenamiento · pantalla completa y descanso */
+.sessionBar,#breakBar,.breakActions,#breakForm label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#live .sessionBar h2{margin:0;font-size:clamp(18px,5vw,23px)}
+#live .sessionBar button,#breakBar button,#breakForm button{padding-inline:10px;justify-content:center;font-size:14px}
+#breakBar{position:relative;margin:8px 0 12px;background:var(--card);border-radius:12px;padding:4px;flex-wrap:wrap;overflow:hidden}
+#timeLeft{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#durationBtn{border:0;color:var(--ink)}
+#durationBtn:disabled{opacity:1;cursor:default}
+#runBreak,#resetBreak{flex:1}
+#runBreak{color:light-dark(#144b65,#aee4ff);background:light-dark(#d5eef9,#183855);border:0}
+#breakBar[data-state=running]::after,#breakBar[data-state=paused]::after{content:"";position:absolute;bottom:0;left:0;width:var(--remaining);height:3px;background:var(--sky)}
+#breakState{font-weight:600;font-size:14px;text-align:center;flex-basis:100%}
+#breakBar[data-state=done] #breakState{color:light-dark(#087154,#6cecc4)}
+#breakState:empty{display:none}
+#breakDialog{background:var(--bg);color:var(--ink);width:min(380px,94%);border:1px solid var(--line);border-radius:18px;padding:20px;max-height:92dvh;overflow:auto}
+#breakDialog::backdrop{background:#031324ba}
+#breakForm{display:grid;gap:16px}
+#quickBreaks{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#breakForm #quickBreaks button{padding:0 3px}
+#quickBreaks button[aria-pressed=true],#breakForm button[type=submit]{background:#ff994d;border-color:transparent;color:#0d2036}
+#breakSeconds{border-radius:8px;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100px;font:inherit}
+.breakActions button{flex:1}
+body.trainingFocus{overflow:hidden}
+.trainingFocus .mast,.trainingFocus .mainTabs{display:none}
+#live.immersive{position:fixed;inset:0;z-index:45;max-width:none;width:100%;height:100vh;height:100dvh;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;border-radius:0;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#live.immersive .sessionBar h2{font-size:17px}
+#live.immersive .sessionBar button{margin-left:auto}
+#live.immersive .launch{margin:6px 0}
+#live.immersive #breakBar{margin:4px 0}
+#live.immersive #liveStage{height:calc(100dvh - 242px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:150px}
+#live.immersive #placement svg{max-height:calc(100dvh - 365px);min-height:150px}
+#live.immersive #legendLive{font-size:12px;margin:4px 0}
+#live.immersive #reviewImg{height:38dvh}
+@media(max-width:390px){
+ #live.immersive .sessionBar h2{display:none}
+ #live .sessionBar button,#breakBar button{font-size:13px;padding-inline:7px;gap:5px}
+ #timeLeft{font-size:18px}
+ #live.immersive .sessionBar button{width:100%}
+}
+@media(orientation:landscape) and (min-width:620px){
+ #live.immersive,#live:not(.immersive){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,34vw,370px);grid-auto-rows:min-content;gap:6px 14px;align-items:start}
+ #live>*{grid-column:2}
+ #live #setupLive{display:contents}
+ #live #setupLive .liveControls,#live .launch,#live #breakBar{margin:0}
+ #live #placement,#live #liveStage{grid-column:1;grid-row:1 / span 12;align-self:start}
+ #live #placement svg,#live #liveStage{height:clamp(214px,calc(100dvh - 164px),65vh);max-height:none}
+ #live #attemptPanel{grid-column:1/-1;margin:0}
+ #live.immersive #placement svg,#live.immersive #liveStage{height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:none}
+ #live .sessionBar h2{font-size:17px}
+ #live .sessionBar button,#live #breakBar button,#live .launch button{font-size:14px;padding-inline:6px;gap:4px}
+ #live .launch{grid-template-columns:1.4fr 1fr}
+ #live .sessionBar{flex-wrap:wrap}
+ #live.immersive .sessionBar h2{display:none}
+ #live.immersive .sessionBar button{width:100%}
+ #live #setupLive select{padding-inline:4px;font-size:14px}
+ #live #legendLive{font-size:12px;margin:0}
+ #live:has(#reviewLive:not([hidden])) #liveStage{grid-row:1 / span 2}
+ #live:has(#reviewLive:not([hidden])) #attemptPanel{grid-column:1;grid-row:3 / span 10}
+ #live #liveMsg{font-size:15px}
+}
+@media(orientation:landscape) and (min-width:620px) and (max-height:500px){
+ body:has(#live:not([hidden])) .mast{position:absolute;right:4px;top:4px;z-index:14}
+ body:has(#live:not([hidden])) .mast h1{display:none}
+ body:has(#live:not([hidden])) .mast .wrap{padding:0}
+ body:has(#live:not([hidden])) .mast #gOpen{font-size:12px;padding-inline:7px}
+ body:has(#live:not([hidden])) .mainTabs{padding-right:123px}
+ body:has(#live:not([hidden])) .mainTabs .wrap{padding:4px;gap:1px}
+ .mainTabs button{font-size:12px;gap:4px;padding:0 3px;flex-direction:row}
+ .mainTabs svg{width:16px;height:16px}
+ body:has(#live:not([hidden])) main.wrap{padding:5px 10px}
+ #live #placement svg,#live #liveStage{height:calc(100dvh - 68px)}
+ #live .sessionBar h2{display:none}
+ #live .sessionBar button{width:100%}
+ #live #localNote{font-size:12px}
+ #live .launch button{min-height:44px}
+ #live #breakBar button{font-size:13px}
+ #live #timeLeft{font-size:17px}
+}
+@media(orientation:landscape) and (min-width:620px) and (max-width:760px){
+ #live #breakBar button{padding-inline:3px}
+}
