@@ -200,3 +200,47 @@ body.trainingFocus{overflow:hidden}
 @media(orientation:landscape) and (min-width:620px) and (max-width:760px){
  #live #breakBar button{padding-inline:3px}
 }
+
+/* Fase 2 · Progreso: récords, calendario, gráficos y notas */
+.switcher.three{grid-template-columns:repeat(3,1fr)}
+#progressSum{margin:10px 0 24px}
+#progressSum .ph{font:600 20px Outfit,system-ui,sans-serif;margin:22px 0 10px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.recs article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.recs span{font-size:13px;color:var(--mute)}.recs strong{font:600 26px Outfit,system-ui,sans-serif;line-height:1.1}.recs small{font-size:13px;color:var(--mute)}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.calTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.calTop b{font:600 17px Outfit,system-ui,sans-serif}
+.calTop button{min-width:44px;justify-content:center;font-size:20px}
+.calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calGrid .wd{text-align:center;font-size:12px;color:var(--mute);padding:2px 0}
+.calGrid .cd{min-height:40px;padding:0;justify-content:center;border-radius:9px;background:var(--bg);font-weight:500;position:relative;font-size:15px}
+.cd.l1{background:#4fb3e833}.cd.l2{background:#4fb3e877}.cd.l3{background:#4fb3e8;color:#10223a}
+.cd.today{outline:2px solid var(--ink);outline-offset:-2px}.cd.sel{box-shadow:inset 0 0 0 3px #ff7a1a}
+.cd.note::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:#ff7a1a}
+.calLeg{margin:8px 2px 0;font-size:12px;color:var(--mute)}
+.calLeg i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.calLeg .l1{background:#4fb3e833}.calLeg .l2{background:#4fb3e877}.calLeg .l3{background:#4fb3e8}.calLeg .ln{background:#ff7a1a;border-radius:50%;width:7px;height:7px}
+.day{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.day h3{font:600 18px Outfit,system-ui,sans-serif;margin:0 0 4px}
+.dsum{margin:0 0 8px;color:var(--mute);font-size:14px}
+.dl{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px}
+.dl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.dl time{color:var(--mute);font-variant-numeric:tabular-nums}.dl span{grid-column:2;color:var(--mute);font-size:13px}
+.nl{display:block;font-weight:600;font-size:14px;margin-top:6px}
+.nl textarea{display:block;width:100%;margin-top:6px;font:16px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.pnote{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.spanSw{display:inline-grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.spanSw button[aria-pressed=true]{background:#133455;color:#fff;border-color:transparent}
+.chart{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.chart figcaption{font-size:14px;font-weight:600;margin-bottom:4px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .gr line{stroke:var(--line);stroke-width:1}
+.chart .ax text{font:11px Inter,system-ui,sans-serif;fill:var(--mute)}
+.chart rect.b1{fill:#4fb3e8}.chart rect.b2{fill:#ff7a1a}
+.chart path{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart path.l1{stroke:#4fb3e8}.chart path.l2{stroke:#1fbf8f;stroke-dasharray:5 4}
+.chart circle.l1{fill:#4fb3e8}.chart circle.l2{fill:#1fbf8f}
+.cleg{margin:4px 0 0;font-size:12px;color:var(--mute)}
+.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}
+.cleg i:first-child{margin-left:0}.cleg .b1{background:#4fb3e8}.cleg .b2{background:#ff7a1a}.cleg .b3{background:#1fbf8f}

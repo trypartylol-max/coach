@@ -3,6 +3,15 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-15 · v12 · Fase 2 — Entender tu progreso (restauración: `restauracion/antes-fase-2` = 9fae792)
+- Progreso → nueva vista **Resumen** (progress.js), sin tocar motor, correcciones, encuadre, voz ni replay: solo lee los datos ya guardados.
+  - **Récords personales:** más tiempo invertido, mejor tiempo en buena línea, mejor % en línea (intentos ≥ 2 s), racha de días (mejor y actual), más intentos en un día, mejor handstand en video.
+  - **Calendario** mensual con intensidad por día, hoy marcado, punto naranja si hay nota; al tocar un día, detalle de intentos en vivo y análisis de video.
+  - **Notas del día** (coach.notes.1), guardado automático en el dispositivo.
+  - **Gráficos** por semanas o meses (12 periodos): intentos en vivo + videos; mejor tiempo en buena línea y % medio en línea.
+  - Los intentos de menos de 1 s se excluyen de récords y gráficos (no se borran).
+- Estado: probado en navegador (tamaño iPhone, datos simulados de 6 semanas); sin probar en iPhone.
+
 ## 2026-12-15 · v11 · Validación (rama de restauración: `restauracion/antes-validacion` = 765eaab)
 - Nuevo: panel **Diagnóstico** en Ajustes (diag.js). Genera un informe del dispositivo (iOS, instalada o no, WebGL2, WASM SIMD, voces en español, Wake Lock, export, compartir, caché, espacio, rendimiento real de detección en vivo y en video, errores) con botón Copiar. No envía nada. — probado en navegador
 - Nuevo: la pantalla se mantiene encendida (Wake Lock) con la cámara activa, en pantalla completa y durante el descanso (wake.js). — probado en navegador; **sin probar en iPhone**

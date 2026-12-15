@@ -9,6 +9,8 @@
 | 2026-12-15 | Revisión de pantalla de Estudio: la app prepara capturas e instrucciones; la revisión se hace pegándolas en Claude. | Fuera del artifact no hay acceso a Claude sin API de pago. |
 | 2026-12-15 | Puntos de restauración como **ramas** `restauracion/<nombre>` además de tags. | Desde la sesión de Claude no se pueden subir tags; las ramas sí. |
 | 2026-12-15 | Prioridad: validar en iPhone real antes de añadir funciones. | Nada se da por validado sin comprobarlo en el dispositivo. |
+| 2026-12-15 | Hoja de ruta: Fase 1 entrenar mejor (hecha) · Fase 2 progreso (calendario, gráficos, récords, notas) · Fase 3 profesionalizar (rediseño, biblioteca, copias, personalización). Motor, correcciones, encuadre, voz y replay intactos hasta validar en iPhone. | Avanzar sin interferir con la validación. |
+| 2026-12-15 | Progreso ignora intentos < 1 s (sin borrarlos). | Suelen ser pérdidas breves de seguimiento y falseaban «Primero/Mejor». |
 
 ## Pendiente de decidir
 - Cámara por defecto en vivo: frontal (actual, te ves en pantalla) o trasera (mejor calidad, solo voz).
