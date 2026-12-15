@@ -3,6 +3,14 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-15 · v15 · Fase 3 (2/4) — Identidad visual (restauración: `restauracion/antes-identidad` = d1a650d)
+- **Logo e iconos nuevos:** figura en handstand sobre la vertical (manos en el suelo, pies en naranja). Icono de la app 180/192/512 + versión «maskable» (tools/icons.py). Logo en la cabecera.
+- **Tipografías propias** alojadas en la app (Outfit para títulos, Inter para texto; licencia OFL en fonts/). Antes no se cargaban y se veía la fuente del sistema. Funcionan sin conexión.
+- **Tema:** Ajustes → Tema: Automático (sigue al iPhone), Claro u Oscuro. Barra de estado del color del tema. Compatible con iOS < 17.5.
+- **Transiciones suaves** al cambiar de pestaña y de vista (se desactivan con «Reducir movimiento»).
+- Motor, correcciones, encuadre, voz y replay sin cambios.
+- Estado: probado en navegador (claro/oscuro/automático, español e inglés, cámara en vivo, temporizador); sin probar en iPhone. El icono de la pantalla de inicio puede no cambiar hasta reinstalar la app.
+
 ## 2026-12-15 · v14 · Idioma inglés (restauración: `restauracion/antes-ingles` = ff621b2)
 - Ajustes → **Idioma · Language**: Español (por defecto) o English. Cambia y recarga.
 - Capa de traducción aparte (i18n.js + i18n-en.js generado por tools/i18n_en.py, ~640 textos + reglas para textos con números). Traduce la interfaz al mostrarse, **la voz** (frases en inglés con voz en-US), textos dibujados en el video exportado, avisos y fechas. El motor, las correcciones, el encuadre y el replay no se han modificado: en español la app funciona exactamente igual.

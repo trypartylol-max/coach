@@ -1,3 +1,9 @@
+/* Identidad: tipografías propias (alojadas en la app, funcionan sin conexión) */
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(fonts/outfit-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
 .angles,.liveControls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .angles button[aria-pressed=true],#liveStart{background:#ff9248;color:#10223a;border-color:transparent}
 @media(max-width:700px){
@@ -251,3 +257,16 @@ body.trainingFocus{overflow:hidden}
 .bkInfo{font-size:14px;margin:8px 0}
 #bkPrev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}#bkPrev p{margin:0 0 8px;font-size:14px}
 .bkRemind{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#ff7a1a1a;border:1px solid #ff7a1a66;border-radius:12px;padding:10px 12px;font-size:14px;margin:6px 0 0}
+
+
+/* Identidad y transiciones */
+.mast h1{display:flex;align-items:center;gap:10px}
+.mast h1 .logo{width:34px;height:34px;flex:none;border-radius:9px;box-shadow:0 0 0 1px var(--line)}
+[role=tabpanel]:not([hidden]){animation:panelIn .22s cubic-bezier(.2,.7,.2,1)}
+#progressSum:not([hidden]),#progressLive:not([hidden]),#histSec:not([hidden]),#flA:not([hidden]),#flB:not([hidden]){animation:panelIn .18s ease-out}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mainTabs button{transition:background-color .18s,color .18s}
+.mainTabs button:active{transform:scale(.97)}
+.langSel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:15px}
+.langSel select{min-width:150px}
+@media (prefers-reduced-motion:reduce){[role=tabpanel],#progressSum,#progressLive,#histSec,#flA,#flB{animation:none!important}.mainTabs button{transition:none}}

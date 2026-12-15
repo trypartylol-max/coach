@@ -9,12 +9,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Coach">
-<meta name="theme-color" content="#0b1726">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1726" media="(prefers-color-scheme: dark)">
 <style>body{padding-bottom:env(safe-area-inset-bottom)}@media(max-width:600px){body select,body input{font-size:16px}#flRes img{max-width:100%}}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--mute:light-dark(#5a6b80,#93a4b8);--sky:#4fb3e8;--or:#ff7a1a;--ok:#1fbf8f;--line:light-dark(#dbe4ee,#1e2f45);--card:light-dark(#f4f8fc,#11223a);--stage:#0a1320}
 :root[data-theme=light]{color-scheme:light}
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#10223a;--mute:#5a6b80;--line:#dbe4ee;--card:#f4f8fc}@media(prefers-color-scheme:dark){:root{--bg:#0b1726;--ink:#e8eef6;--mute:#93a4b8;--line:#1e2f45;--card:#11223a}}}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#10223a;--mute:#5a6b80;--line:#dbe4ee;--card:#f4f8fc}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1726;--ink:#e8eef6;--mute:#93a4b8;--line:#1e2f45;--card:#11223a}}:root[data-theme=dark]{--bg:#0b1726;--ink:#e8eef6;--mute:#93a4b8;--line:#1e2f45;--card:#11223a}}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
@@ -26,11 +26,11 @@ button:focus-visible,select:focus-visible,label.btn:focus-within,.tl:focus-visib
 #ctShare{background:var(--or);border-color:var(--or);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="i18n-en.js"></script><script src="i18n.js"></script>
+<script src="theme.js"></script><script src="i18n-en.js"></script><script src="i18n.js"></script>
 </head>
 <body>
 
-<header class="mast"><div class="wrap"><h1>Coach <span>de técnica</span></h1>    <button id="gOpen" class="gopen"><svg viewBox="0 0 20 16" width="18" height="14" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="currentColor"/></svg>Cómo grabar</button></div></header>
+<header class="mast"><div class="wrap"><h1><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0b1726"/><path d="M50 10V88" stroke="#4fb3e8" stroke-width="3" stroke-dasharray="6 5"/><path d="M24 86H76" stroke="#4fb3e8" stroke-width="4.5" stroke-linecap="round"/><path d="M35 84 43 57H57L65 84M50 57V22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="68" r="5.6" fill="#fff"/><circle cx="50" cy="17" r="6.5" fill="#ff7a1a"/></svg>Coach <span>de técnica</span></h1>    <button id="gOpen" class="gopen"><svg viewBox="0 0 20 16" width="18" height="14" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="currentColor"/></svg>Cómo grabar</button></div></header>
 <nav class="mainTabs" aria-label="Secciones"><div class="wrap" role="tablist" aria-label="Coach"><button role="tab" id="tab-live" aria-controls="live" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3z M15 10l6-4v12l-6-4"/></svg>En vivo</button><button role="tab" id="tab-bodyUI" aria-controls="bodyUI" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M10 8l6 4-6 4Z"/></svg>Videos</button><button role="tab" id="tab-flowUI" aria-controls="flowUI" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7 5v14M12 2v20M17 7v10M21 10v4"/></svg>Estudio</button><button role="tab" id="tab-progress" aria-controls="progress" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15v-3M12 15V8M19 15V4"/></svg>Progreso</button><button role="tab" id="tab-optionsLive" aria-controls="optionsLive" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z"/></svg>Ajustes</button></div></nav>
 <style>
 .guide{position:fixed;inset:0;z-index:50;background:#0a1320a6;display:flex;justify-content:flex-end}

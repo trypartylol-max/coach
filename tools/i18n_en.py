@@ -8,7 +8,7 @@ E = {
 "Guardando…":"Saving…","Analizando…":"Analyzing…","Copiado ✓":"Copied ✓","¿Seguro?":"Sure?","Borrar":"Delete","Borrar sesión":"Delete session","sí":"yes","no":"no",
 "Pantalla completa":"Fullscreen","Salir de pantalla completa":"Exit fullscreen","Bien":"Good","Algo que corregir":"Something to fix","Fuera del ejercicio":"Outside the exercise",
 "Tú":"You","Cámara":"Camera","Móvil":"Phone","Línea de tiempo":"Timeline","Correcciones":"Corrections","Corrección principal":"Main correction","Repeticiones":"Reps",
-"Español":"Español","▶ Play":"▶ Play","❚❚ Pausa":"❚❚ Pause","−1 fotograma":"−1 frame","+1 fotograma":"+1 frame","Fotograma anterior":"Previous frame","Fotograma siguiente":"Next frame",
+"Español":"Español","Tema":"Theme","Automático":"Automatic","Claro":"Light","Oscuro":"Dark","▶ Play":"▶ Play","❚❚ Pausa":"❚❚ Pause","−1 fotograma":"−1 frame","+1 fotograma":"+1 frame","Fotograma anterior":"Previous frame","Fotograma siguiente":"Next frame",
 "Reproducir":"Play","Velocidad":"Speed","Modo":"Mode","Disciplina":"Discipline","Ejercicio":"Exercise","Ejercicios":"Exercises","Periodo":"Period","Mes anterior":"Previous month","Mes siguiente":"Next month",
 # ---------- En vivo ----------
 "Activar cámara":"Start camera","Detener cámara":"Stop camera","Activando cámara":"Starting camera","Cámara apagada":"Camera off","Cámara frontal":"Front camera","Cámara trasera":"Rear camera",
