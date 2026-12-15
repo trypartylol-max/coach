@@ -106,10 +106,40 @@ label.btn.main{background:var(--or);border-color:var(--or);color:#fff}
       <select id="lens" aria-label="Cámara"><option value="user">Cámara frontal</option><option value="environment">Cámara trasera</option></select>
       <button id="soundTest">Probar sonido</button><button id="muteCoach">Silenciar</button>
     </div>
+    <details id="optionsLive">
+      <summary>Personalizar el coach</summary>
+      <div class="prefs">
+        <label>Objetivo<select id="goal"><option value="line">Alineación</option><option value="balance">Equilibrio</option><option value="entry">Entrada</option><option value="hold">Resistencia</option></select></label>
+        <label>Frecuencia<select id="freq"><option value="normal">Normal · 4 s</option><option value="quiet">Espaciada · 9 s</option><option value="high">Exigente · 2,5 s</option></select></label>
+        <label>Estilo<select id="styleCoach"><option value="tech">Técnico</option><option value="kind">Motivador</option><option value="calm">Tranquilo</option><option value="strict">Estricto</option></select></label>
+      </div>
+      <label><input type="checkbox" checked id="ghostLive"> Mostrar silueta ideal</label>
+      <label><input type="checkbox" checked id="traffic"> Semáforo en las articulaciones</label>
+      <label><input type="checkbox" checked id="memory"> Recordar métricas en este dispositivo</label>
+      <small>El objetivo cambia el orden de las correcciones. La frecuencia fija el intervalo mínimo entre ellas. Silenciar desactiva todo el audio.</small>
+    </details>
+    <label class="replayOpt"><input type="checkbox" id="autoReplay"> Replay automático a media velocidad</label>
+    <small>Con replay, los últimos 3 clips quedan en memoria hasta detener la cámara. Sin micrófono ni envío de imágenes.</small>
     <div id="soundInfo"></div>
     <div class="liveControls"><button id="liveStart">Activar cámara</button><button id="liveStop" hidden>Detener cámara</button><strong id="liveMsg" role="status"></strong></div>
-    <div id="liveStage" hidden><span id="frameState"></span><video id="liveCam" muted autoplay playsinline></video></div>
-    <small>Solo en este dispositivo · Sin grabación ni micrófono</small>
+    <div id="liveStage" hidden><span id="frameState"></span><video id="liveCam" muted autoplay playsinline></video><canvas id="liveOverlay"></canvas></div>
+    <small id="legendLive" hidden>Blanco · referencia ideal　Verde · alineado　Amarillo · revisar　Rojo · prioridad</small>
+    <div id="attemptPanel" hidden>
+      <b id="attemptPhase"></b> <button id="showClips" hidden>Ver clips</button>
+      <p id="attemptSummary"></p>
+      <div id="reviewLive" hidden>
+        <div class="liveControls"><select id="clipList" aria-label="Intento"></select><button id="reviewPlay">Repetir</button><button id="reviewClose">Volver a cámara</button></div>
+        <img id="reviewImg" alt="Repetición con la línea ideal y las articulaciones marcadas">
+        <input id="reviewSeek" type="range" min="0" value="0" aria-label="Fotograma del intento">
+        <p id="reviewNote"></p>
+      </div>
+    </div>
+    <details id="progressLive"><summary>Mi progreso en Handstand</summary>
+      <p id="pattern"></p><div id="compareLive"></div>
+      <small>Comparación por ángulo. Mejor intento según el tiempo con buena línea. El porcentaje corresponde a las muestras válidas sin correcciones. Se conservan hasta 200 intentos.</small>
+      <button id="forgetLive">Borrar métricas de Handstand en vivo</button>
+    </details>
+
   </section>
   <div id="bodyUI">
   <div class="bar">
@@ -230,5 +260,5 @@ label.btn.main{background:var(--or);border-color:var(--or);color:#fff}
 <script src="framing.js"></script><script src="guide.js"></script>
 <script src="flow.js"></script>
 <script src="core.js"></script>
-<script src="live.js"></script><script src="./offline.js"></script></body>
+<script src="orbit.js"></script><script src="training.js"></script><script src="live.js"></script><script src="./offline.js"></script></body>
 </html>

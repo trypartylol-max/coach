@@ -13,7 +13,7 @@
   if(!voice)return;
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('#soundInfo').textContent='Voz no disponible. Sigue las indicaciones en pantalla.';return}
   speechSynthesis.cancel();
-  spoken=new SpeechSynthesisUtterance(text);spoken.lang='es-ES';
+  spoken=new SpeechSynthesisUtterance(text);spoken.lang='es-ES';spoken.rate=({calm:.83,strict:1.12,kind:.97,tech:1})[$('#styleCoach').value]||1;
   const v=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith('es'));
   if(v){spoken.voice=v;spoken.lang=v.lang}
   spoken.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))$('#soundInfo').textContent='No se pudo reproducir la voz. Revisa el volumen y la voz en español.'};
@@ -82,8 +82,11 @@
   let candidate='',since=0,previous=0,lastVoice=-Infinity,lastTip='',active=false,confirmed=false;
   const badge=$('#frameState');
   return (lm,w,h,view,t)=>{
-   const key=classify(lm,w,h,view);
+   const result={};
+   let key=classify(lm,w,h,view,result);
    const pose=key==='lost'||key==='wait'?framingCheck(lm,view):'motion';
+   const focus=window.Training?.sample(result.pose,t,w,h,pose!=='motion'&&pose!=='search');
+   if(focus)key=focus;
    if(pose!==candidate||t-previous>1400){candidate=pose;since=t}
    previous=t;
    const age=t-since;
@@ -101,6 +104,7 @@
     }
     active=false
    }
+   if(window.Training?.summarizing(t))return;
    if(age<(pose==='search'?2400:850))return;
    const ok=pose==='ready';
    badge.textContent=ok?'En cuadro':'Ajusta el encuadre';badge.dataset.ok=String(ok);
@@ -133,17 +137,19 @@
    msg.textContent=cues[key]||'Buena línea';
    if(key==='good'){
     if(correcting&&age>=800){correcting=false;window.speechSynthesis?.cancel();chime()}
-   }else if(t-last>3500){last=t;correcting=true;say(cues[key])}
+   }else if(t-last>=({quiet:9000,normal:4000,high:2500}[$('#freq').value]||4000)){
+    last=t;correcting=true;say(window.Training?.phrase(key,cues[key])||cues[key])
+   }
   }
  }
- function classify(lm,w,h,view){
+ function classify(lm,w,h,view,result={}){
   if(!lm||lm.length<33)return 'lost';
   const p=lm.map(q=>({x:q.x*w,y:q.y*h,v:q.visibility}));
   const r=CTModes.hand[view](p);
   const ids=view==='front'?[11,12,13,14,15,16,23,24,25,26,27,28]:[r.s.S,r.s.E,r.s.W,r.s.H,r.s.K,r.s.A];
   if(!ids.every(i=>lm[i].visibility>=.55&&lm[i].x>.01&&lm[i].x<.99&&lm[i].y>.01&&lm[i].y<.99))return 'lost';
   if(!r.on)return 'wait';
-  return r.is[0]||'good'
+  result.pose=r;return r.is[0]||'good'
  }
  function end(note='Cámara apagada'){
   const s=session;if(!s)return;
@@ -151,9 +157,10 @@
   camera.pause();camera.srcObject=null;window.speechSynthesis?.cancel();
   $('#liveStage').hidden=stop.hidden=true;start.hidden=false;
   $('#lens').disabled=$('#liveAngle').disabled=false;$('#bodyUI').hidden=CT.st.mode==='flow';
-  msg.textContent=note;CT.st.live=false
+  msg.textContent=note;CT.st.live=false;window.Training?.end()
  }
  function syncAngle(){
+  window.Training?.progress();
   if(CT.st.mode==='hand')$('#howS').textContent=($('#liveAngle').value==='front'?'De frente':'De lado')+' · Lente a la altura de la cadera, a 3–4 m.';
  }
  $('#liveAngle').onchange=syncAngle;
@@ -166,7 +173,8 @@
   try{
    if(camera.readyState>=2&&camera.currentTime!==s.time){
     s.time=camera.currentTime;
-    const lm=await CT.track(camera);
+    const input=window.Training?.source(camera)||camera;
+    const lm=await CT.track(input);
     if(session!==s)return;
     s.update(lm,camera.videoWidth,camera.videoHeight,s.angle,performance.now())
    }
@@ -177,7 +185,7 @@
   if(session||CT.st.exporting||CT.st.loading){msg.textContent='Espera a que termine el análisis o la exportación.';return}
   if(!navigator.mediaDevices?.getUserMedia){msg.textContent='Abre Coach por HTTPS en Safari o Chrome para usar la cámara.';return}
   const s=session={angle:$('#liveAngle').value,update:coachSession()};
-  CT.pause();CT.st.live=true;start.hidden=true;stop.hidden=false;
+  window.Training?.begin(s.angle,say);CT.pause();CT.st.live=true;start.hidden=true;stop.hidden=false;
   $('#lens').disabled=$('#liveAngle').disabled=true;
   $('#bodyUI').hidden=true;msg.textContent='Esperando permiso de cámara…';
   sound();say('Activando cámara');

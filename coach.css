@@ -25,3 +25,21 @@
 #liveStage{position:relative}
 #frameState{position:absolute;z-index:1;left:10px;top:10px;padding:5px 12px;border-radius:20px;font-size:14px;font-weight:650;background:#10223af2;color:#ffc18a}
 #frameState[data-ok=true]{color:#71ebc3}
+#live summary{padding:10px 0;font-weight:650;cursor:pointer}
+#optionsLive,#progressLive{border-top:1px solid var(--line);margin:10px 0}
+#optionsLive label,.replayOpt{display:flex;align-items:center;gap:7px;min-height:40px;cursor:pointer}
+#live input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:#2583c5}
+.prefs,#compareLive{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:10px}
+#optionsLive .prefs label{align-items:stretch;flex-direction:column;font-size:14px}
+#liveOverlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#attemptPanel{padding:12px;margin:12px 0;background:var(--bg);border-radius:12px}
+#reviewImg{display:block;object-fit:contain;width:100%;height:45vh;background:#091522;border-radius:10px}
+#reviewSeek{width:100%;accent-color:var(--or)}
+#compareLive article{border-radius:10px;background:var(--bg);padding:12px}
+#compareLive strong{display:block;font-size:21px}
+#progressLive small,#legendLive{display:block;margin:10px 0}
+#forgetLive{font-size:13px}
+#orbit{width:100%;display:block;touch-action:pan-y;border-radius:12px;background:#102640}
+#spin{width:100%;accent-color:var(--or)}
+#liveCam{height:100%}
+#liveStage{height:54vh}
