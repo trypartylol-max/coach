@@ -64,8 +64,12 @@ label.btn.main{background:var(--or);border-color:var(--or);color:#fff}
 .panel .lab{position:absolute;top:10px;left:12px;z-index:2;font:600 13px Inter,sans-serif;color:#fff;background:#0a1320b8;padding:4px 10px;border-radius:20px}
 .box{position:relative;width:100%;aspect-ratio:4/3;max-height:78vh;margin-inline:auto}
 .box video,.box canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.now{margin-top:12px;border-radius:14px;padding:14px 18px;background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;min-height:64px}
-.now b{font:600 20px Outfit,sans-serif}
+.now{margin-top:12px;border-radius:14px;padding:12px 16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:8px;height:158px;overflow:hidden;position:relative}
+@media(min-width:700px){.now{height:96px}.now .cue span{-webkit-line-clamp:1}}
+.now .cue{display:flex;flex-wrap:wrap;column-gap:12px;align-items:baseline;min-width:0;padding-right:28px}
+.now b{font:600 18px Outfit,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.now .cue span{flex:1 1 220px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.35}
+.now .more{position:absolute;top:10px;right:12px;font:600 13px Inter,sans-serif;color:var(--or);background:#ff7a1a1f;border-radius:999px;padding:2px 8px}
 .now.bad b{color:var(--or)}.now.good b{color:var(--ok)}
 .now span{color:var(--mute)}
 .demo-note{font-size:13px;color:var(--mute);margin:8px 0 0}

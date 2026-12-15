@@ -3,6 +3,10 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-15 · v16 · Caja de correcciones de altura fija
+- Videos: la caja con las correcciones del momento ya no crece ni se encoge. Altura fija (2 correcciones visibles; si hay más, aparece «+N»). En móvil, texto hasta 2 líneas; en pantallas anchas, 1 línea.
+- Solo presentación (core.js draw); el análisis no cambia. Probado en navegador (altura constante 158 px en móvil, 96 px en escritorio).
+
 ## 2026-12-15 · v15 · Fase 3 (2/4) — Identidad visual (restauración: `restauracion/antes-identidad` = d1a650d)
 - **Logo e iconos nuevos:** figura en handstand sobre la vertical (manos en el suelo, pies en naranja). Icono de la app 180/192/512 + versión «maskable» (tools/icons.py). Logo en la cabecera.
 - **Tipografías propias** alojadas en la app (Outfit para títulos, Inter para texto; licencia OFL en fonts/). Antes no se cargaban y se veía la fuente del sistema. Funcionan sin conexión.

@@ -139,7 +139,9 @@ function draw(t){
   paintLeft(gL,cL,TL,i);
   paintRight(cR.getContext('2d'),cR,fit(cR,$('#boxR')),i);
   const cu=cueOf(st.res[i]),now=$('#now');now.className='now '+cu.cls;
-  now.innerHTML=cu.items.map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('');
+  // caja de altura fija: como mucho 2 correcciones visibles y el resto como «+N»
+  const shown=cu.items.slice(0,2),extra=cu.items.length-shown.length;
+  now.innerHTML=shown.map(([a,b])=>`<div class="cue"><b>${a}</b><span>${b}</span></div>`).join('')+(extra>0?`<small class="more">+${extra}</small>`:'');
   const dur=st.res.length/st.rate||1;$('#head').style.left=(t/dur*100)+'%';$('#tl').setAttribute('aria-valuenow',t.toFixed(1));
   document.querySelectorAll('#list button').forEach(b=>{const s=st.segs[+b.dataset.i];b.classList.toggle('on',t>=s.a&&t<=s.b+.1)});
 }
