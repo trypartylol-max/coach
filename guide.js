@@ -75,39 +75,35 @@ const G=[
   evita:['Notificaciones o datos privados en pantalla: revisa las capturas antes de compartirlas.','Grabar en resolución muy baja.','Videos de horas: con media hora basta.']}
 ];
 function fig(kind){
-  const cam=(x,y)=>`<rect x="${x}" y="${y}" width="20" height="13" rx="3" fill="#10223a" stroke="#4fb3e8"/><circle cx="${x+14}" cy="${y+6.5}" r="3.5" fill="#4fb3e8"/><line x1="${x+10}" y1="${y+13}" x2="${x+10}" y2="96" stroke="#8a99ab" stroke-width="2"/>`;
-  const S='stroke="#ff7a1a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
   const F={
-    hand:`<path d="M64 96 70 70 70 46 70 20" ${S}/><circle cx="70" cy="80" r="6" fill="#ff7a1a"/>${cam(6,62)}`,
-    push:`<circle cx="92" cy="70" r="6" fill="#ff7a1a"/><path d="M84 74 40 86 22 94 M80 76 80 96" ${S}/>${cam(4,80)}`,
-    pull:`<line x1="40" y1="12" x2="100" y2="12" stroke="#8a99ab" stroke-width="3"/><path d="M60 12 64 30 M80 12 76 30 M64 30 76 30 M70 30 70 62 M66 62 64 88 M74 62 76 88" ${S}/><circle cx="70" cy="36" r="5" fill="#ff7a1a"/>${cam(6,46)}`,
-    dip:`<line x1="48" y1="56" x2="96" y2="56" stroke="#8a99ab" stroke-width="3"/><line x1="90" y1="56" x2="90" y2="96" stroke="#8a99ab" stroke-width="3"/><circle cx="72" cy="22" r="6" fill="#ff7a1a"/><path d="M72 30 72 60 M72 34 62 46 68 56 M72 60 66 78 74 90" ${S}/>${cam(6,58)}`,
-    squat:`<circle cx="74" cy="32" r="6" fill="#ff7a1a"/><path d="M72 40 66 66 M66 66 86 70 80 96 M70 46 90 54" ${S}/>${cam(6,60)}`,
-    kneefront:`<circle cx="56" cy="20" r="6" fill="#ff7a1a"/><path d="M46 30 66 30 M56 30 56 56 M48 56 64 56 M48 56 44 76 46 96 M64 56 68 76 66 96" ${S}/>${cam(84,72)}`,
     screen:`<rect x="14" y="18" width="84" height="56" rx="4" fill="#10223a" stroke="#4fb3e8" stroke-width="2"/><rect x="22" y="28" width="30" height="8" fill="#ff7a1a"/><rect x="22" y="40" width="68" height="4" fill="#4fb3e8"/><rect x="22" y="48" width="50" height="4" fill="#4fb3e8"/><rect x="22" y="56" width="60" height="4" fill="#4fb3e8"/><path d="M50 74 46 90 66 90 62 74" fill="#8a99ab"/>`,
     audio:`<path d="M8 56 ${Array.from({length:24},(_,i)=>`${12+i*4} ${56-(8+((i*37)%28))} ${14+i*4} ${56+(8+((i*37)%28))}`).join(' ')}" stroke="#4fb3e8" stroke-width="2" fill="none"/><circle cx="94" cy="20" r="7" fill="#e5484d"/>`,
-    dj:`<rect x="70" y="56" width="38" height="6" fill="#8a99ab"/><line x1="78" y1="62" x2="78" y2="96" stroke="#8a99ab" stroke-width="3"/><circle cx="58" cy="22" r="6" fill="#ff7a1a"/><path d="M56 30 54 62 52 96 M56 36 66 48 76 54" ${S}/>${cam(6,40)}`
   };
   return `<svg viewBox="0 0 112 112" aria-hidden="true"><rect x="0" y="96" width="112" height="2" fill="#8a99ab"/>${F[kind]||''}</svg>`;
 }
 const folders=[...new Set(G.map(g=>g.f))];
 let cur='hand';
+let angle;
 function render(){
+
   const g=G.find(x=>x.id===cur)||G[0];
-  $('#gNav').innerHTML=folders.map(f=>`<div class="gf"><span class="gfn"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="currentColor" opacity=".85"/></svg>${f}</span>${G.filter(x=>x.f===f).map(x=>`<button data-g="${x.id}" aria-current="${x.id===cur}">${x.t}</button>`).join('')}</div>`).join('');
-  $('#gBody').innerHTML=`<div class="ghead">${fig(g.fig)}<div><p class="gfold">${g.f}</p><h3>${g.t}</h3><p class="gview">Ángulo: <b>${g.view}</b></p><p>${g.s}</p></div></div>
-   <h4>Cómo colocar la cámara</h4><ol>${g.how.map(x=>`<li>${x}</li>`).join('')}</ol>
+  const front=angle?angle==='front':g.m==='knee'||g.sub==='pull';
+  $('#gNav').innerHTML=matchMedia('(max-width:700px)').matches?
+   '<select aria-label="Ejercicio de la guía">'+G.map(x=>`<option value="${x.id}" ${x.id===cur?'selected':''}>${x.f} · ${x.t}</option>`).join('')+'</select>':folders.map(f=>`<div class="gf"><span class="gfn"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="currentColor" opacity=".85"/></svg>${f}</span>${G.filter(x=>x.f===f).map(x=>`<button data-g="${x.id}" aria-current="${x.id===cur}">${x.t}</button>`).join('')}</div>`).join('');
+  $('#gBody').innerHTML=(g.m!=='flow'?`<h3>${g.t}</h3>${framing(g,front)}`:`<div class="ghead">${fig(g.fig)}<div><p class="gfold">${g.f}</p><h3>${g.t}</h3><p class="gview">Ángulo: <b>${g.view}</b></p><p>${g.s}</p></div></div>`)+`
+   <details><summary>Instrucciones y otros ángulos</summary><ol>${g.how.map(x=>`<li>${x}</li>`).join('')}</ol>
    ${g.alt?`<h4>Alternativa</h4><p>${g.alt}</p>`:''}
-   <h4>Qué mide</h4><p>${g.mide}</p>
+   </details><h4>Qué mide</h4><p>${g.mide}</p>
    <h4>Evita</h4><ul>${g.evita.map(x=>`<li>${x}</li>`).join('')}</ul>
    <p class="gall"><b>Siempre:</b> cámara fija (trípode o apoyada), sin zoom ni filtros, un solo plano sin cortes, buena luz y ropa que contraste con el fondo. Graba a velocidad normal.</p>
    <button class="main" id="gUse">Usar este ejercicio</button>`;
 }
 function idFor(m,sub){if(m==='flow')return 'flow-'+(window.CTFlow?CTFlow.cur:'audio');if(m==='cali')return 'cali-'+sub;if(m==='knee')return 'knee-'+sub;return m}
-function open(id){cur=G.some(x=>x.id===id)?id:'hand';render();const d=$('#guide');d.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#gClose').focus(),0)}
+function open(id){angle=id==='hand'&&$('#liveAngle')?$('#liveAngle').value:null;cur=G.some(x=>x.id===id)?id:'hand';render();const d=$('#guide');d.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#gClose').focus(),0)}
 function close(){$('#guide').hidden=true;document.body.style.overflow='';$('#gOpen').focus()}
-$('#gNav').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b){cur=b.dataset.g;render();$('#gBody').scrollTop=0}});
-$('#gBody').addEventListener('click',e=>{if(e.target.id!=='gUse')return;const g=G.find(x=>x.id===cur);if(g.sub)CT.st.sub[g.m]=g.sub;close();CT.setMode(g.m);if(g.tab&&window.CTFlow)CTFlow.tab(g.tab)});
+$('#gNav').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b){angle=null;cur=b.dataset.g;render();$('#gBody').scrollTop=0}});
+$('#gNav').onchange=e=>{cur=e.target.value;angle=null;render();$('#gBody').scrollTop=0};
+$('#gBody').addEventListener('click',e=>{if(e.target.dataset.angle){angle=e.target.dataset.angle;render();return}if(e.target.id!=='gUse')return;const g=G.find(x=>x.id===cur);if(g.sub)CT.st.sub[g.m]=g.sub;if(g.m!=='flow')CT.st.viewSel=$('#view').value=angle||(g.m==='knee'||g.sub==='pull'?'front':'side');close();CT.setMode(g.m);if(g.tab&&window.CTFlow)CTFlow.tab(g.tab)});
 $('#gClose').onclick=close;
 $('#guide').addEventListener('click',e=>{if(e.target.id==='guide')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#guide').hidden)close()});

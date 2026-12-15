@@ -94,9 +94,23 @@ label.btn.main{background:var(--or);border-color:var(--or);color:#fff}
 .now span{color:var(--mute)}
 .demo-note{font-size:13px;color:var(--mute);margin:8px 0 0}
 </style>
+<link rel="stylesheet" href="coach.css">
 <main class="wrap">
   <div class="howto"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="currentColor"/></svg><p><b id="howT">Cómo grabar</b> <span id="howS"></span></p><button id="howBtn">Ver cómo grabar</button></div>
 
+  <section id="live" hidden>
+    <h2>Handstand en vivo</h2>
+    <p>Coloca el móvil a 3–4 m. Escucharás una corrección breve y dos notas cuando recuperes la línea. El análisis es orientativo y puede tener retraso.</p>
+    <div class="liveControls">
+      <select id="liveAngle" aria-label="Posición del móvil"><option value="side">De lado</option><option value="front">De frente</option></select>
+      <select id="lens" aria-label="Cámara"><option value="user">Cámara frontal</option><option value="environment">Cámara trasera</option></select>
+      <button id="soundTest">Probar sonido</button><button id="muteCoach">Silenciar</button>
+    </div>
+    <div id="soundInfo"></div>
+    <div class="liveControls"><button id="liveStart">Activar cámara</button><button id="liveStop" hidden>Detener cámara</button><strong id="liveMsg" role="status"></strong></div>
+    <div id="liveStage" hidden><video id="liveCam" muted autoplay playsinline></video></div>
+    <small>Solo en este dispositivo · Sin grabación ni micrófono</small>
+  </section>
   <div id="bodyUI">
   <div class="bar">
     <label class="btn main">Subir video<input id="file" type="file" accept="video/*"></label>
@@ -213,8 +227,8 @@ label.btn.main{background:var(--or);border-color:var(--or);color:#fff}
 
 <div id="guide" class="guide" hidden><div class="gpanel" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="gtop"><h2 id="gTitle">Cómo grabar</h2><button id="gClose">Cerrar</button></div><div class="ggrid"><nav id="gNav" aria-label="Ejercicios"></nav><div id="gBody"></div></div></div></div>
 <script src="modes.js"></script>
-<script src="guide.js"></script>
+<script src="framing.js"></script><script src="guide.js"></script>
 <script src="flow.js"></script>
 <script src="core.js"></script>
-<script src="./offline.js"></script></body>
+<script src="live.js"></script><script src="./offline.js"></script></body>
 </html>

@@ -150,7 +150,7 @@ function setPlay(p){st.playing=p&&st.res.length>0;$('#play').textContent=st.play
 let last=0;
 function loop(ts){const dt=(ts-last)/1000;last=ts;
   if(st.playing&&st.demo){st.clock+=dt*+$('#speed').value;if(st.clock>=st.res.length/st.rate)st.clock=0}
-  if(!st.exporting&&st.mode!=='flow')draw(T());requestAnimationFrame(loop)}
+  if(!st.live&&!st.exporting&&st.mode!=='flow')draw(T());requestAnimationFrame(loop)}
 requestAnimationFrame(t=>{last=t;loop(t)});
 vid.addEventListener('ended',()=>{if(!st.exporting)setPlay(false)});
 $('#play').onclick=()=>setPlay(!st.playing);
@@ -167,14 +167,6 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#repList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPlay(false);seek(+b.dataset.t+.02)});
 
 // ---------- modos y opciones ----------
-function svgFig(kind,inv){
-  const cam=kind==='side'?'<rect x="6" y="62" width="20" height="13" rx="3" fill="#10223a" stroke="#4fb3e8"/><circle cx="20" cy="68.5" r="3.5" fill="#4fb3e8"/><line x1="16" y1="75" x2="16" y2="96" stroke="#8a99ab" stroke-width="2"/>':'<rect x="84" y="62" width="20" height="13" rx="3" fill="#10223a" stroke="#4fb3e8"/><circle cx="94" cy="68.5" r="3.5" fill="#4fb3e8"/><line x1="94" y1="75" x2="94" y2="96" stroke="#8a99ab" stroke-width="2"/>';
-  const x=kind==='side'?70:56;
-  let body;
-  if(inv)body=kind==='side'?`<path d="M64 96 70 70 70 46 70 20" stroke="#ff7a1a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="70" cy="80" r="6" fill="#ff7a1a"/>`:`<path d="M46 96 46 66 M66 96 66 66 M46 66 66 66 M50 66 52 34 M62 66 60 34 M52 34 52 14 M60 34 60 14" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="56" cy="76" r="6" fill="#ff7a1a"/>`;
-  else body=kind==='side'?`<circle cx="70" cy="22" r="6" fill="#ff7a1a"/><path d="M70 30 70 58 70 96 M70 36 78 52" stroke="#ff7a1a" stroke-width="5" fill="none" stroke-linecap="round"/>`:`<circle cx="56" cy="22" r="6" fill="#ff7a1a"/><path d="M46 32 66 32 M56 32 56 58 M48 58 64 58 M48 58 46 96 M64 58 66 96 M46 32 42 56 M66 32 70 56" stroke="#ff7a1a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 112 112" aria-hidden="true"><rect x="0" y="96" width="112" height="2" fill="#8a99ab"/><line x1="${x}" y1="96" x2="${x}" y2="6" stroke="#4fb3e8" stroke-width="1.5" stroke-dasharray="4 4"/>${body}${cam}</svg>`;
-}
 function renderPrep(){
   if(!window.CTGuide){$('#howT').textContent='Cómo grabar';$('#howS').textContent='';return}
   const g=CTGuide.summary(CTGuide.idFor(st.mode,st.sub[st.mode]));
@@ -187,8 +179,8 @@ function setMode(m){
   document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   const md=mode(),flow=m==='flow';
   $('#bodyUI').hidden=flow;$('#flowUI').hidden=!flow;
-  $('#hint').textContent=flow?CTFlow.hint:md.hint;
-  renderPrep();
+  $('#hint').textContent=flow?CTFlow.hint:m==='hand'?'Activa la cámara para recibir correcciones por voz o revisa un video grabado.':md.hint;
+  renderPrep();CT.liveMode?.(m);
   if(flow)return;
   const sub=$('#sub');sub.hidden=!md.sub;
   if(md.sub)sub.innerHTML=md.sub.map(s=>`<option value="${s.id}"${st.sub[m]===s.id?' selected':''}>${s.l}</option>`).join('');
@@ -235,17 +227,31 @@ async function getPose(){
   try{await pose.initialize()}catch(err){pose=null;throw err}
   return pose;
 }
+let pending=Promise.resolve();
+function serial(job){
+ const task=pending.then(job);
+ pending=task.catch(()=>{});
+ return task
+}
+CT.preparePose=()=>serial(getPose);
+CT.track=image=>serial(async()=>{
+ const model=await getPose();
+ latest=null;
+ await model.send({image});
+ return latest
+});
+CT.pause=()=>setPlay(false);
 async function seekFrame(t){
   if(vid.readyState>=2 && Math.abs(vid.currentTime-t)<.0001 && !vid.seeking)return;
   const wait=once(vid,'seeked');vid.currentTime=t||.0001;await wait;
 }
 let cancel=false;
 $('#file').addEventListener('change',async e=>{
-  const file=e.target.files[0];e.target.value='';if(!file||st.exporting)return;
+  const file=e.target.files[0];e.target.value='';if(!file||st.exporting||st.live||st.loading)return;st.loading=true;
   setPlay(false);cancel=false;
   const prog=$('#prog'),bar=prog.firstElementChild;
   try{
-    const p=await getPose();
+    await CT.preparePose();
     if(vid.src)URL.revokeObjectURL(vid.src);
     vid.src=URL.createObjectURL(file);
     await once(vid,'loadedmetadata');
@@ -257,7 +263,7 @@ $('#file').addEventListener('change',async e=>{
     const t0=performance.now();let n=0;const total=Math.floor(dur*rate);
     for(let k=0;k<total&&!cancel;k++){
       const t=k/rate;await seekFrame(t);
-      latest=null;await p.send({image:vid});
+      const latest=await CT.track(vid);
       out.push(latest?latest.map(q=>({x:q.x*st.dims.w,y:q.y*st.dims.h,v:q.visibility})):null);
       n++;bar.style.width=(n/total*100)+'%';
       if(n%5===0){const el=(performance.now()-t0)/1000,eta=el/n*(total-n);status(`Analizando ${fmt(t)} / ${fmt(dur)} · faltan ~${eta>90?Math.round(eta/60)+' min':Math.round(eta)+' s'}`)}
@@ -269,7 +275,7 @@ $('#file').addEventListener('change',async e=>{
   }catch(err){
     prog.style.display='none';$('#cancel').hidden=true;
     status('No pude cargar el detector de pose en este navegador. Prueba en Chrome de escritorio.');
-  }
+  }finally{st.loading=false}
 });
 $('#cancel').onclick=()=>{cancel=true};
 
