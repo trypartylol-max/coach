@@ -1,7 +1,7 @@
 // Panel de diagnóstico (Ajustes): recoge datos del dispositivo para validar la app en un iPhone real.
 // No envía nada: el informe solo se muestra y se copia al portapapeles si el usuario lo pide.
 (()=>{
- const $=CT.$, VERSION='v16 · caja fija · 2026-12-15';
+ const $=CT.$, VERSION='v17 · biblioteca · 2026-12-15';
  CT.version=VERSION;
  const host=$('#optionsLive');
  const box=document.createElement('section');box.id='diag';

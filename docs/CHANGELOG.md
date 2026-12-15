@@ -3,6 +3,12 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-15 · v17 · Fase 3 (3/4) — Biblioteca de ejercicios (restauración: `restauracion/antes-biblioteca` = d71a52e)
+- El botón de la cabecera pasa a ser **Biblioteca** (library.js). Cada ejercicio tiene dos vistas: **Técnica** (nueva) y **Cómo grabar** (la guía de siempre). La app recuerda la última vista.
+- Ficha de Técnica: nivel (rehabilitación → avanzado), **mapa muscular** delante/detrás con músculos principales y secundarios, claves de técnica, **errores frecuentes ilustrados** (figura correcta vs. error, con la misma corrección que usa el coach), **progresiones y regresiones** en escalera. Fichas: handstand, flexiones, dominadas, fondos, sentadillas, sentadilla/zancada/subida a escalón (rodilla, con aviso de fisio) y postura DJ (con ejercicios compensatorios).
+- Traducido al inglés (~130 textos nuevos).
+- Solo contenido; el motor no cambia. Probado en navegador (español e inglés, todas las fichas); sin probar en iPhone.
+
 ## 2026-12-15 · v16 · Caja de correcciones de altura fija
 - Videos: la caja con las correcciones del momento ya no crece ni se encoge. Altura fija (2 correcciones visibles; si hay más, aparece «+N»). En móvil, texto hasta 2 líneas; en pantallas anchas, 1 línea.
 - Solo presentación (core.js draw); el análisis no cambia. Probado en navegador (altura constante 158 px en móvil, 96 px en escritorio).

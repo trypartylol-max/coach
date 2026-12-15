@@ -15,7 +15,7 @@
   if(!RULES)RULES=(window.COACH_EN_RULES||(()=>[]))(tr);
   for(const [re,f] of RULES){const r=core.match(re);if(r)return typeof f==='function'?f(...r):core.replace(re,f)}
   if(depth>2)return null;
-  for(const sep of [' · ',' — ']){if(core.includes(sep)){const p=core.split(sep).map(x=>find(x.trim(),depth+1)??x);if(p.some((x,i)=>x!==core.split(sep)[i]))return p.join(sep)}}
+  for(const sep of [' · ',' — ',', ']){if(core.includes(sep)){const p=core.split(sep).map(x=>find(x.trim(),depth+1)??x);if(p.some((x,i)=>x!==core.split(sep)[i]))return p.join(sep)}}
   const fr=core.split(/(?<=[.!?:])\s+/);
   if(fr.length>1){const p=fr.map(x=>find(x,depth+1)??x);if(p.some((x,i)=>x!==fr[i]))return p.join(' ')}
   return null;

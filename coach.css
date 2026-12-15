@@ -270,3 +270,33 @@ body.trainingFocus{overflow:hidden}
 .langSel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:15px}
 .langSel select{min-width:150px}
 @media (prefers-reduced-motion:reduce){[role=tabpanel],#progressSum,#progressLive,#histSec,#flA,#flB{animation:none!important}.mainTabs button{transition:none}}
+
+/* Fase 3 · Biblioteca de ejercicios */
+.libSw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.libSw button{justify-content:center}
+.libSw button[aria-pressed=true]{background:#133455;color:#fff;border-color:transparent}
+.lcard h4{font:600 17px Outfit,system-ui,sans-serif;margin:18px 0 8px}
+.lvl{display:flex;align-items:center;gap:10px;margin:0;font-weight:600}
+.dots{display:inline-flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--or)}
+.lphys{background:#4fb3e81f;border:1px solid #4fb3e866;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0 0}
+.lmus{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:520px){.lmus{grid-template-columns:1fr}}
+.mmap{width:100%;height:auto;max-width:260px}
+.mmap .sil circle,.mmap .sil path{fill:var(--card);stroke:var(--mute);stroke-width:.8}
+.mmap ellipse.m1{fill:#ff7a1a;opacity:.9}.mmap ellipse.m2{fill:#4fb3e8;opacity:.75}
+.mmap text{font:7px Inter,system-ui,sans-serif;fill:var(--mute);text-anchor:middle}
+.mleg{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:6px}
+.mleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.mleg i.m1{background:#ff7a1a}.mleg i.m2{background:#4fb3e8}
+.keys{margin:0;padding-left:20px;font-size:15px}.keys li{margin-bottom:4px}
+.lerrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.lerr{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.lerr.ok{border-color:#1fbf8f88}.lerr.bad{border-color:#ff7a1a66}
+.lerr svg{width:100%;height:110px;background:var(--bg);border-radius:8px}
+.lerr .fig line{stroke-width:3;stroke-linecap:round}.lerr .fig circle{stroke:none}
+.lerr .fig.ok line{stroke:#1fbf8f}.lerr .fig.ok circle{fill:#1fbf8f}.lerr .fig.bad line{stroke:#ff7a1a}.lerr .fig.bad circle{fill:#ff7a1a}
+.lerr .pr{stroke:var(--mute);stroke-width:1.5;stroke-linecap:round}.lerr .tb{fill:var(--mute)}
+.lerr figcaption{font-size:13px;display:flex;flex-direction:column;gap:2px}.lerr figcaption span{color:var(--mute)}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ladder li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;flex-direction:column}
+.ladder li span{font-size:12px;color:var(--mute)}.ladder li.cur{border-color:#ff7a1a;font-weight:600}.ladder li.prog span{color:#1fbf8f}.ladder li.reg span{color:#4fb3e8}
+.lnote{color:var(--mute)}
