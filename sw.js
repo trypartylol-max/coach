@@ -1,0 +1,21 @@
+const assets=["./", "./coach-180.png", "./coach-192.png", "./coach-512.png", "./index.html", "./core.js", "./flow.js", "./guide.js", "./modes.js", "./manifest.webmanifest", "./pose.js", "./pose_landmark_full.tflite", "./pose_solution_packed_assets.data", "./pose_solution_packed_assets_loader.js", "./pose_solution_simd_wasm_bin.js", "./pose_solution_simd_wasm_bin.wasm", "./pose_solution_wasm_bin.js", "./pose_solution_wasm_bin.wasm", "./pose_web.binarypb", "./offline.js"];
+const CACHE='coach-tecnica-v2';
+const urls=assets.map(x=>new URL(x,self.registration.scope).href);
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ for(const url of urls){
+  const r=await fetch(url,{cache:'reload',redirect:'error'});
+  if(!r.ok||(!url.endsWith('/')&&!url.endsWith('.html')&&/text\/html/i.test(r.headers.get('Content-Type')||'')))throw Error('Unavailable asset');
+  await cache.put(url,r);
+ }
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('message',e=>{if(e.data==='check')e.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ const found=new Set((await cache.keys()).map(r=>r.url));
+ e.ports[0].postMessage(urls.every(url=>found.has(url)));
+})())});
+self.addEventListener('fetch',e=>{
+ if(e.request.method==='GET'&&urls.includes(e.request.url))e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request)||fetch(e.request)));
+});

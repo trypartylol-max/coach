@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coach de técnica</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./coach-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coach">
+<meta name="theme-color" content="#0b1726">
+<style>body{padding-bottom:env(safe-area-inset-bottom)}@media(max-width:600px){body select,body input{font-size:16px}#flRes img{max-width:100%}}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--mute:light-dark(#5a6b80,#93a4b8);--sky:#4fb3e8;--or:#ff7a1a;--ok:#1fbf8f;--line:light-dark(#dbe4ee,#1e2f45);--card:light-dark(#f4f8fc,#11223a);--stage:#0a1320}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+button,select,label.btn{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,select:focus-visible,label.btn:focus-within,.tl:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sky);color:#10223a}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;padding-block:22px 18px}
+.top h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+.top p{margin:6px 0 0;max-width:60ch}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.modes button{background:#ffffffb0;border-color:transparent;color:#10223a}
+.modes button[aria-pressed=true]{background:#10223a;color:#fff}
+.modes button:disabled{opacity:.55;cursor:default}
+.modes small{font-weight:500;opacity:.8}
+</style>
+<header class="top"><div class="wrap">
+  <div>
+    <h1>Coach de técnica</h1>
+    <p id="hint">Sube un video y te marco qué corregir y cuándo.</p>
+  </div>
+  <div class="modes" role="group" aria-label="Modo">
+    <button data-m="hand" aria-pressed="true">Handstand</button>
+    <button data-m="cali" aria-pressed="false">Calistenia</button>
+    <button data-m="knee" aria-pressed="false">Rodilla</button>
+    <button data-m="dj" aria-pressed="false">Postura DJ</button>
+    <button data-m="flow" aria-pressed="false">Workflow</button>
+    <button id="gOpen" class="gopen"><svg viewBox="0 0 20 16" width="18" height="14" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="currentColor"/></svg>Cómo grabar</button>
+  </div>
+</div><div class="wrap"><small id="offline" style="color:var(--mute)">Preparando uso sin conexión…</small></div></header>
+
+<style>
+.howto{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px}
+.howto svg{width:22px;height:18px;color:var(--sky);flex:none}
+.howto p{margin:0;flex:1 1 260px;font-size:15px}.howto span{color:var(--mute)}
+.gopen{background:#10223a;color:#fff;border-color:#10223a}
+.guide{position:fixed;inset:0;z-index:50;background:#0a1320a6;display:flex;justify-content:flex-end}
+.gpanel{background:var(--bg);width:min(920px,100%);height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 30px #0004}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:var(--sky);color:#10223a}
+.gtop h2{font-size:28px}
+.ggrid{flex:1;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:0}
+#gNav{overflow:auto;border-right:1px solid var(--line);padding:12px;background:var(--card)}
+.gf{margin-bottom:14px}.gfn{display:flex;align-items:center;gap:8px;font:600 15px Outfit,sans-serif;color:var(--mute);margin:4px 0 6px}
+.gfn svg{width:18px;height:14px;color:var(--sky)}
+#gNav button{display:flex;width:100%;min-height:40px;margin:2px 0;padding:0 12px 0 26px;background:transparent;border-color:transparent;font-weight:500}
+#gNav button[aria-current=true]{background:var(--bg);border-color:var(--line);color:var(--or);font-weight:600}
+#gBody{overflow:auto;padding:20px 24px 40px}
+.ghead{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:8px}
+.ghead svg{width:140px;height:auto;background:var(--card);border-radius:12px}
+.ghead h3{font-size:30px;margin:2px 0 6px}.gfold{margin:0;color:var(--mute);font-size:14px}.gview{margin:0 0 6px}
+#gBody h4{font:600 18px Outfit,sans-serif;margin:18px 0 6px}#gBody p,#gBody li{font-size:15px}#gBody ol,#gBody ul{padding-left:20px;margin:0}
+.gall{color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+#gUse{background:var(--or);border-color:var(--or);color:#fff;margin-top:8px}
+@media(max-width:700px){.ggrid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#gNav{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px 14px;overflow-x:auto;max-height:none}.gf{margin:0;flex:none}#gNav button{padding-left:12px}.ghead{grid-template-columns:96px minmax(0,1fr)}.ghead svg{width:96px}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px}
+.bar input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+label.btn.main{background:var(--or);border-color:var(--or);color:#fff}
+.lim{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.lim input{width:84px;font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.status{color:var(--mute);font-size:14px;flex:1 1 220px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;flex-basis:100%;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--or)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.panel{background:var(--stage);border-radius:14px;overflow:hidden;position:relative}
+.panel .lab{position:absolute;top:10px;left:12px;z-index:2;font:600 13px Inter,sans-serif;color:#fff;background:#0a1320b8;padding:4px 10px;border-radius:20px}
+.box{position:relative;width:100%;aspect-ratio:4/3;max-height:78vh;margin-inline:auto}
+.box video,.box canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.now{margin-top:12px;border-radius:14px;padding:14px 18px;background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;min-height:64px}
+.now b{font:600 20px Outfit,sans-serif}
+.now.bad b{color:var(--or)}.now.good b{color:var(--ok)}
+.now span{color:var(--mute)}
+.demo-note{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<main class="wrap">
+  <div class="howto"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="currentColor"/></svg><p><b id="howT">Cómo grabar</b> <span id="howS"></span></p><button id="howBtn">Ver cómo grabar</button></div>
+
+  <div id="bodyUI">
+  <div class="bar">
+    <label class="btn main">Subir video<input id="file" type="file" accept="video/*"></label>
+    <select id="sub" aria-label="Ejercicio" hidden></select>
+    <label class="lim" id="limWrap" hidden>Límite de flexión <input id="lim" type="number" min="10" max="160" step="5" placeholder="sin límite" inputmode="numeric"> °</label>
+    <select id="view" aria-label="Ángulo de cámara"><option value="auto">Vista: auto</option><option value="side">Vista: de lado</option><option value="front">Vista: de frente</option></select>
+    <button id="play" aria-label="Reproducir">▶ Play</button>
+    <select id="speed" aria-label="Velocidad"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select>
+    <button id="prev" aria-label="Fotograma anterior">◀︎ frame</button>
+    <button id="next" aria-label="Fotograma siguiente">frame ▶︎</button>
+    <button id="export" hidden>⬇ Exportar side by side</button>
+    <button id="saveBtn" hidden>Guardar en historial</button>
+    <button id="cancel" hidden>Detener análisis</button>
+    <div class="status" id="status">Elige un modo y sube tu video.</div>
+    <div class="prog" id="prog"><i></i></div>
+  </div>
+
+  <div class="stages">
+    <div class="panel"><div class="lab">Tú</div><div class="box" id="boxL"><video id="vid" playsinline muted></video><canvas id="cL"></canvas></div></div>
+    <div class="panel"><div class="lab">Postura corregida</div><div class="box" id="boxR"><canvas id="cR"></canvas></div></div>
+  </div>
+  <div class="now" id="now"><b>—</b><span></span></div>
+  <p class="demo-note" id="demoNote">Demo sintética: una figura generada, no un video real. El video que subas se procesa solo en tu navegador, no se sube a ningún sitio.</p>
+
+<style>
+.tlwrap{padding-block:18px 8px}
+.tl{position:relative;height:44px;border-radius:10px;overflow:hidden;background:var(--line);cursor:pointer;touch-action:none}
+.tl canvas{width:100%;height:100%;display:block}
+.tl .head{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);left:0;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;padding-block:18px}
+.fig{border-top:3px solid var(--sky);padding-top:10px}
+.fig b{display:block;font:600 30px Outfit,sans-serif;line-height:1.1}
+.fig span{color:var(--mute);font-size:14px}
+.fig.hi{border-color:var(--or)}.fig.hi b{color:var(--or)}
+</style>
+  <section class="tlwrap">
+    <div class="tl" id="tl" tabindex="0" role="slider" aria-label="Línea de tiempo" aria-valuemin="0" aria-valuenow="0"><canvas id="tlc"></canvas><div class="head" id="head"></div></div>
+    <div class="legend"><span><i style="background:#8a99ab"></i>Fuera del ejercicio</span><span><i style="background:var(--ok)"></i>Bien</span><span><i style="background:var(--or)"></i>Algo que corregir</span></div>
+    <div class="figs" id="figs"></div>
+  </section>
+
+<style>
+.cues{padding-block:8px 32px}
+.cues h2{font-size:28px;margin-bottom:12px}
+.cues ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cues li button{width:100%;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:12px 16px;min-height:56px;font-weight:400;align-items:start}
+.cues li button.on{border-color:var(--or);box-shadow:inset 4px 0 0 var(--or)}
+.cues time{font:600 15px Outfit,sans-serif;color:var(--or);white-space:nowrap}
+.cues strong{font-weight:600}
+.cues em{grid-column:2;font-style:normal;color:var(--mute);font-size:15px}
+.cues .empty{color:var(--mute)}
+#repList button.ok time{color:var(--ok)}
+.how{border-top:1px solid var(--line);padding-top:16px;margin-top:24px;color:var(--mute);font-size:14px;max-width:75ch}
+</style>
+  <section class="cues" id="reps" hidden>
+    <h2>Repeticiones</h2>
+    <ol id="repList"></ol>
+  </section>
+  <section class="cues">
+    <h2>Correcciones</h2>
+    <ol id="list"><li class="empty">Analizando…</li></ol>
+    <p class="how">Son estimaciones a partir de un video 2D: úsalas como guía, no como medida exacta. La vista (de lado o de frente) se detecta sola; puedes forzarla en el selector.</p>
+  </section>
+  </div>
+
+<style>
+#flowUI{padding-top:8px}
+.fltabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fltabs button[aria-selected=true]{background:#10223a;color:#fff;border-color:#10223a}
+.charts{display:grid;gap:10px}.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ch canvas{width:100%;display:block;cursor:pointer}.chl{margin:0 0 6px;font-size:14px;color:var(--mute)}
+#flAudio{width:100%;margin-top:4px}
+.scr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+#flVid{width:100%;background:var(--stage);border-radius:14px;max-height:70vh}
+#flRes h3{font-size:20px;margin:14px 0 6px}#flRes h3:first-child{margin-top:0}#flRes p{margin:0}
+#flRes ol,#flRes ul{margin:0;padding-left:20px}#flRes ol.mom{list-style:none;padding:0;display:grid;gap:8px}
+#flRes .mom button{width:100%;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:10px 14px;font-weight:400;align-items:start}
+#flRes .mom time{font:600 15px Outfit,sans-serif;color:var(--or)}#flRes .mom em{grid-column:2;font-style:normal;color:var(--mute)}
+.kbd li{margin-bottom:6px}kbd{font:600 13px Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;margin-right:6px}
+</style>
+  <div id="flowUI" hidden></div>
+<style>
+.hist{padding-block:8px 48px;border-top:1px solid var(--line)}
+.hist h2{font-size:28px;margin:20px 0 12px}
+.hist ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:start;cursor:pointer}
+.hrow input{width:22px;height:22px;margin:4px 0 0}
+.hmeta{display:flex;flex-direction:column}.hmeta span{color:var(--mute);font-size:14px}
+.hfig{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}.hfig b{color:var(--ink)}
+.mtl{grid-column:2;display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.mtl i.c0{background:#8a99ab}.mtl i.c1{background:var(--ok)}.mtl i.c2{background:var(--or)}
+.del{min-height:40px;font-size:14px}
+#cmpBtn{margin-top:12px}
+#cmp{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+#cmp h3{font-size:22px;margin-bottom:6px}.cmpnote{color:var(--mute);font-size:14px;margin:0 0 10px}
+#cmp table{border-collapse:collapse;width:100%;font-size:15px}#cmp th,#cmp td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.up{color:var(--ok);font-weight:600}.down{color:var(--or);font-weight:600}.d0{color:var(--mute)}
+.cmptl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:12px;font-size:14px;color:var(--mute)}.cmptl .mtl{grid-column:auto}
+</style>
+  <section class="hist" id="histSec">
+    <h2>Historial</h2><p class="demo-note">Los resultados se guardan solo en este dispositivo. Si borras los datos del sitio, perderás el historial.</p>
+    <p class="demo-note" id="histNo">Cargando historial… Si no aparece, el historial no está disponible en esta vista (por ejemplo, sin iniciar sesión).</p>
+    <p class="demo-note" id="histEmpty" hidden>Aún no hay sesiones guardadas. Analiza un video y pulsa “Guardar en historial”.</p>
+    <ol id="histList"></ol>
+    <button id="cmpBtn" disabled hidden>Marca 2 sesiones para comparar (0/2)</button>
+    <div id="cmp" hidden></div>
+  </section>
+
+  
+</main>
+
+<div id="guide" class="guide" hidden><div class="gpanel" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="gtop"><h2 id="gTitle">Cómo grabar</h2><button id="gClose">Cerrar</button></div><div class="ggrid"><nav id="gNav" aria-label="Ejercicios"></nav><div id="gBody"></div></div></div></div>
+<script src="modes.js"></script>
+<script src="guide.js"></script>
+<script src="flow.js"></script>
+<script src="core.js"></script>
+<script src="./offline.js"></script></body>
+</html>
