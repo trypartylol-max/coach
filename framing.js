@@ -1,5 +1,5 @@
 // Diagramas en planta y encuadre desde el objetivo.
-window.framing=(g,front)=>{
+window.framing=(g,front,setupOnly=false)=>{
  const key=g.sub||g.id, knee=g.m==='knee', hand=key==='hand';
  const distance=hand||key==='pull'?'3–4 m':!knee&&key==='squat'?'3 m':'2–3 m';
  const height=knee||key==='squat'&&front?'rodilla':key==='push'?'20–40 cm del suelo':key==='pull'?'pecho al colgarte':key==='dj'?'pecho':'cadera';
@@ -101,6 +101,7 @@ window.framing=(g,front)=>{
  <text x="45" y="50">Móvil</text><text x="270" y="17" fill="#ffbf84">Tú</text>
  <text x="145" y="88" fill="#a0f6ff">Altura de la cadera</text><text x="169" y="198" font-size="16">3–4 m</text></g>
  </svg>`;
+ if(setupOnly)return setup.replaceAll('room','liveRoom').replaceAll('beam','liveBeam');
  const example=(type,label,transform)=>{
   const good=type==='ok',edge=type==='top'?0:210;
   const hue=good?'#18865d':'#cf394d';

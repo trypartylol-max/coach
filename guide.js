@@ -101,15 +101,18 @@ function render(){
   if(g.id==='hand'&&window.mountOrbit)$('#scene').ontoggle=()=>{if($('#scene')?.open)mountOrbit(front)};
 }
 function idFor(m,sub){if(m==='flow')return 'flow-'+(window.CTFlow?CTFlow.cur:'audio');if(m==='cali')return 'cali-'+sub;if(m==='knee')return 'knee-'+sub;return m}
-function open(id){angle=id==='hand'&&$('#liveAngle')?$('#liveAngle').value:null;cur=G.some(x=>x.id===id)?id:'hand';render();$('#gBody').scrollTop=0;const d=$('#guide');d.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#gClose').focus(),0)}
+function open(id){angle=null;
+ if(CT.page==='bodyUI'&&id===idFor(CT.st.mode,CT.st.sub[CT.st.mode])&&CT.st.viewSel!=='auto')angle=CT.st.viewSel;
+ else if(CT.page!=='bodyUI'&&id==='hand')angle=$('#liveAngle').value;
+ cur=G.some(x=>x.id===id)?id:'hand';render();$('#gBody').scrollTop=0;const d=$('#guide');d.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#gClose').focus(),0)}
 function close(){$('#guide').hidden=true;document.body.style.overflow='';$('#gOpen').focus()}
 $('#gNav').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b){angle=null;cur=b.dataset.g;render();$('#gBody').scrollTop=0}});
 $('#gNav').onchange=e=>{cur=e.target.value;angle=null;render();$('#gBody').scrollTop=0};
-$('#gBody').addEventListener('click',e=>{if(e.target.dataset.angle){angle=e.target.dataset.angle;render();return}if(e.target.id!=='gUse')return;const g=G.find(x=>x.id===cur);if(g.sub)CT.st.sub[g.m]=g.sub;if(g.m!=='flow')CT.st.viewSel=$('#view').value=angle||(g.m==='knee'||g.sub==='pull'?'front':'side');close();CT.setMode(g.m);if(g.tab&&window.CTFlow)CTFlow.tab(g.tab)});
+$('#gBody').addEventListener('click',e=>{if(e.target.dataset.angle){angle=e.target.dataset.angle;render();return}if(e.target.id!=='gUse')return;const g=G.find(x=>x.id===cur);close();CT.useGuide(g,angle||(g.m==='knee'||g.sub==='pull'?'front':'side'))});
 $('#gClose').onclick=close;
 $('#guide').addEventListener('click',e=>{if(e.target.id==='guide')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#guide').hidden)close()});
-$('#gOpen').onclick=()=>open(idFor(CT.st.mode,CT.st.sub[CT.st.mode]));
+
 if(window.location?.hash==='#como-grabar')window.addEventListener('load',()=>open('hand'));
-window.CTGuide={open,idFor,summary:id=>(G.find(x=>x.id===id)||{}),fig};
+window.CTGuide={setup:front=>framing(G[0],front,true),open,idFor,summary:id=>(G.find(x=>x.id===id)||{}),fig};
 })();

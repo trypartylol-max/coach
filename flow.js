@@ -6,14 +6,14 @@ const fmt=t=>{t=Math.max(0,t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60)
 const ui=$('#flowUI');
 ui.innerHTML=`
 <div class="fltabs" role="tablist">
-  <button role="tab" id="tbA" aria-selected="true">Set de DJ (audio)</button>
-  <button role="tab" id="tbB" aria-selected="false">Grabación de pantalla</button>
+  <button role="tab" id="tbA" aria-selected="true">Set de DJ</button>
+  <button role="tab" id="tbB" aria-selected="false">Pantalla</button>
 </div>
 <section id="flA">
   <div class="bar">
-    <label class="btn main">Subir set (audio o video)<input id="flFile" type="file" accept="audio/*,video/*"></label>
+    <label class="btn main">Subir set<input id="flFile" type="file" accept="audio/*,video/*"></label>
     <button id="flSave" hidden>Guardar en historial</button>
-    <div class="status" id="flStatus">Sube la grabación de un set (MP3, WAV, M4A o video). Se analiza en tu navegador.</div>
+    <div class="status" id="flStatus">MP3, WAV, M4A o video · Análisis local</div>
     <div class="prog" id="flProg"><i></i></div>
   </div>
   <div class="figs" id="flFigs"></div>
@@ -23,7 +23,7 @@ ui.innerHTML=`
     <div class="legend"><span><i style="background:#4fb3e8"></i>Volumen</span><span><i style="background:#ff7a1a"></i>Nivel de graves</span><span><i style="background:#e5484d"></i>Saturación</span><span><i style="background:#f5b301"></i>Salto de volumen</span><span><i style="background:#8a99ab"></i>Hueco</span></div>
     <audio id="flAudio" controls preload="metadata"></audio>
   </div>
-  <section class="cues"><h2>Momentos a revisar</h2><ol id="flEv"><li class="empty">Sube un set para empezar.</li></ol>
+  <section class="cues" id="flEvents" hidden><h2>Momentos a revisar</h2><ol id="flEv"></ol>
   <p class="how">Detecta saltos de volumen, saturación, huecos de silencio y cambios bruscos de BPM. Los choques de graves (dos bajos a la vez) todavía no se detectan solos: búscalos en la línea naranja del gráfico, donde los graves suben de golpe en una mezcla. Son indicios: un break de la canción también baja el volumen. Escucha cada momento antes de sacar conclusiones.</p></section>
 </section>
 <section id="flB" hidden>
@@ -32,15 +32,15 @@ ui.innerHTML=`
     <label class="btn main">Subir grabación de pantalla<input id="flVidFile" type="file" accept="video/*"></label>
     <button id="flAsk" disabled>Preparar capturas</button>
     <button id="flSave2" hidden>Guardar en historial</button>
-    <div class="status" id="flStatus2">Sube una grabación de pantalla de tu sesión. Puedes elegir qué capturas compartir.</div>
+    <div class="status" id="flStatus2"></div>
   </div>
-  <div class="scr"><video id="flVid" controls playsinline muted></video><div id="flRes"><p class="demo-note">Aquí verás las capturas con sus tiempos.</p></div></div>
+  <div class="scr" hidden><video id="flVid" controls playsinline muted></video><div id="flRes"><p class="demo-note">Aquí verás las capturas con sus tiempos.</p></div></div>
   <p class="how">Las capturas quedan en tu dispositivo. Adjunta las que quieras en Claude para pedir una revisión.</p>
 </section>`;
 
 // ---------- pestañas ----------
 let cur='audio';
-function tab(t){cur=t;$('#tbA').setAttribute('aria-selected',t==='audio');$('#tbB').setAttribute('aria-selected',t==='screen');$('#flA').hidden=t!=='audio';$('#flB').hidden=t!=='screen';if(window.CT&&CT.renderPrep)CT.renderPrep();if(t==='audio')drawCharts()}
+function tab(t){cur=t;$('#tbA').setAttribute('aria-selected',t==='audio');$('#tbB').setAttribute('aria-selected',t==='screen');$('#flA').hidden=t!=='audio';$('#flB').hidden=t!=='screen';if(t==='audio')$('#flVid').pause();else $('#flAudio').pause();if(t==='audio')drawCharts()}
 $('#tbA').onclick=()=>tab('audio');$('#tbB').onclick=()=>tab('screen');
 
 // ---------- audio del set ----------
@@ -146,7 +146,7 @@ function figsAudio(){
 function renderAudio(){
   const f=figsAudio();
   $('#flFigs').innerHTML=f.map((x,i)=>`<div class="fig${(x.k==='hueco'||x.k==='sat'||x.k==='salto')&&x.n?' hi':''}"><b>${esc(x.v)}</b><span>${esc(x.l)}</span></div>`).join('');
-  $('#flCharts').hidden=false;
+  $('#flCharts').hidden=$('#flEvents').hidden=false;
   $('#flEv').innerHTML=A.ev.length?A.ev.map((e,i)=>`<li><button data-t="${e.a}"><time style="color:${COL[e.k]}">${fmt(e.a)}</time><strong>${EV[e.k].t}${e.k==='salto'?` (${e.d>0?'+':''}${e.d.toFixed(1)} dB)`:e.k==='bpm'?` (${e.from.toFixed(1)} → ${e.to.toFixed(1)})`:e.b-e.a>2?` · ${Math.round(e.b-e.a)} s`:''}</strong><em>${EV[e.k].c}</em></button></li>`).join(''):'<li class="empty">No encontré momentos raros: volumen estable, sin saturación ni huecos.</li>';
   $('#flSave').hidden=!(window.CT&&CT.db);$('#flSave').textContent='Guardar en historial';
   drawCharts();
@@ -191,7 +191,7 @@ $('#flVidFile').addEventListener('change',async e=>{
   const file=e.target.files[0];e.target.value='';if(!file)return;
   if(fv.src)URL.revokeObjectURL(fv.src);fv.src=URL.createObjectURL(file);fv.dataset.name=file.name;
   await new Promise(r=>fv.addEventListener('loadedmetadata',r,{once:true}));
-  R=null;$('#flRes').innerHTML='<p class="demo-note">Video listo. Pulsa “Preparar capturas”.</p>';$('#flSave2').hidden=true;
+  fv.parentElement.hidden=false;R=null;$('#flRes').innerHTML='<p class="demo-note">Video listo. Pulsa “Preparar capturas”.</p>';$('#flSave2').hidden=true;
   $('#flAsk').disabled=!sample||!imgOk;
   st2(sample&&imgOk?`Video de ${fmt(fv.duration)} listo.`:'La revisión con Claude no está disponible en esta vista.');
 });

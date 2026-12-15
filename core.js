@@ -42,6 +42,15 @@ function mainIssue(){
   const md=mode(),cnt={};st.res.forEach(r=>r&&r.on&&r.is.forEach(k=>cnt[k]=(cnt[k]||0)+1));
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];return {top,cnt};
 }
+function refreshVideo(){
+  const visible=!!st.file||(st.demo&&st.showExample);
+  $('#videoReview').hidden=$('.transport').hidden=!visible;
+  $('#demoToggle').hidden=!st.demo;
+  $('#demoToggle').textContent=visible?'Ocultar ejemplo':'Ver ejemplo';
+  if(visible){drawTL();draw(T())}
+}
+CT.refreshVideo=refreshVideo;
+$('#demoToggle').onclick=()=>{st.showExample=!st.showExample;refreshVideo();setPlay(st.showExample)};
 function render(){
   const md=mode();if(!md)return;
   st.figs=st.frames.length?md.figs(st.res,st.rate,st.out,opts()):[];
@@ -57,7 +66,7 @@ function render(){
   $('#saveBtn').hidden=st.demo||!st.frames.length||!CT.db;
   $('#saveBtn').textContent=st.saved?'✓ Guardado en historial':'Guardar en historial';
   $('#export').hidden=st.demo||!st.frames.length||!CT.downloads;
-  drawTL();draw(T());
+  refreshVideo();
 }
 
 // ---------- dibujo ----------
@@ -121,6 +130,7 @@ function cueOf(r){
   return {cls:'bad',items:r.is.map(k=>[md.ISS[k].t,md.ISS[k].c])};
 }
 function draw(t){
+  if($('#bodyUI').hidden||$('#videoReview').hidden)return;
   const i=idx(t);
   const gL=cL.getContext('2d'),TL=fit(cL,$('#boxL'));
   gL.clearRect(0,0,cL.width,cL.height);
@@ -149,8 +159,8 @@ CT.seek=seek;
 function setPlay(p){st.playing=p&&st.res.length>0;$('#play').textContent=st.playing?'❚❚ Pausa':'▶ Play';if(!st.demo&&st.file){vid.playbackRate=+$('#speed').value;st.playing?vid.play().catch(()=>{}):vid.pause()}}
 let last=0;
 function loop(ts){const dt=(ts-last)/1000;last=ts;
-  if(st.playing&&st.demo){st.clock+=dt*+$('#speed').value;if(st.clock>=st.res.length/st.rate)st.clock=0}
-  if(!st.live&&!st.exporting&&st.mode!=='flow')draw(T());requestAnimationFrame(loop)}
+  if(CT.page==='bodyUI'&&st.playing&&st.demo){st.clock+=dt*+$('#speed').value;if(st.clock>=st.res.length/st.rate)st.clock=0}
+  if(CT.page==='bodyUI'&&!st.exporting)draw(T());requestAnimationFrame(loop)}
 requestAnimationFrame(t=>{last=t;loop(t)});
 vid.addEventListener('ended',()=>{if(!st.exporting)setPlay(false)});
 $('#play').onclick=()=>setPlay(!st.playing);
@@ -167,21 +177,11 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#repList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPlay(false);seek(+b.dataset.t+.02)});
 
 // ---------- modos y opciones ----------
-function renderPrep(){
-  if(!window.CTGuide){$('#howT').textContent='Cómo grabar';$('#howS').textContent='';return}
-  const g=CTGuide.summary(CTGuide.idFor(st.mode,st.sub[st.mode]));
-  $('#howT').textContent='Cómo grabar · '+(g.t||'')+':';$('#howS').textContent=g.s||'';
-}
-$('#howBtn').onclick=()=>CTGuide.open(CTGuide.idFor(st.mode,st.sub[st.mode]));
 function setMode(m){
-  if(st.exporting)return;
+  if(st.exporting||st.loading)return;
   setPlay(false);st.mode=m;
-  document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
-  const md=mode(),flow=m==='flow';
-  $('#bodyUI').hidden=flow;$('#flowUI').hidden=!flow;
-  $('#hint').textContent=flow?CTFlow.hint:m==='hand'?'Activa la cámara para recibir correcciones por voz o revisa un video grabado.':md.hint;
-  renderPrep();CT.liveMode?.(m);
-  if(flow)return;
+  $('#discipline').value=m;
+  const md=mode();
   const sub=$('#sub');sub.hidden=!md.sub;
   if(md.sub)sub.innerHTML=md.sub.map(s=>`<option value="${s.id}"${st.sub[m]===s.id?' selected':''}>${s.l}</option>`).join('');
   $('#limWrap').hidden=!md.limit;
@@ -190,12 +190,12 @@ function setMode(m){
     else{st.demo=false;st.frames=[];$('#demoNote').hidden=true}
   }
   analyze();
-  if(st.demo)setPlay(true);
+  if(st.demo&&st.showExample)setPlay(true);
   try{localStorage.setItem('ct.mode',m)}catch(e){}
 }
-CT.setMode=setMode;CT.renderPrep=renderPrep;
-document.querySelector('.modes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)setMode(b.dataset.m)});
-$('#sub').onchange=e=>{st.sub[st.mode]=e.target.value;renderPrep();analyze()};
+CT.setMode=setMode;
+$('#discipline').onchange=e=>{setMode(e.target.value);e.target.value=st.mode};
+$('#sub').onchange=e=>{st.sub[st.mode]=e.target.value;analyze()};
 $('#lim').onchange=e=>{const v=parseFloat(e.target.value);st.limit=v>0?v:null;try{localStorage.setItem('ct.lim',v||'')}catch(_){}analyze()};
 $('#view').onchange=e=>{st.viewSel=e.target.value;analyze()};
 
@@ -219,7 +219,7 @@ let pose=null,latest=null;
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('script'));document.body.appendChild(s)})}
 async function getPose(){
   if(pose)return pose;
-  status('Cargando el modelo de pose (≈25 MB, solo la primera vez)…');
+  if(!st.live)status('Cargando el modelo de pose (≈25 MB, solo la primera vez)…');
   if(!window.Pose)await loadScript('./pose.js');
   pose=new Pose({locateFile:f=>new URL('./'+f,document.baseURI).href});
   pose.setOptions({modelComplexity:1,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:.5,minTrackingConfidence:.5});
@@ -354,7 +354,7 @@ function renderHistory(){
   const L=CT.history;
   $('#histEmpty').hidden=!!L.length;
   $('#histList').innerHTML=L.map(h=>`<li><label class="hrow"><input type="checkbox" data-id="${esc(h.id)}"${pick2.has(h.id)?' checked':''}><span class="hmeta"><b>${esc(h.modeName)}${h.sub?' · '+esc(h.sub):''}</b><span>${new Date(h.date).toLocaleString('es',{dateStyle:'medium',timeStyle:'short'})} · ${esc(h.name)}</span></span><span class="hfig">${(h.figs||[]).slice(0,2).map(f=>`<span><b>${esc(f.v)}</b> ${esc(f.l)}</span>`).join('')}<span>Principal: <b>${esc(h.main)}</b></span></span>${h.tl?miniTL(h.tl):''}</label><button class="del" data-del="${esc(h.id)}" aria-label="Borrar sesión">Borrar</button></li>`).join('');
-  $('#cmpBtn').disabled=pick2.size!==2;
+  $('#cmpBtn').hidden=L.length<2;$('#cmpBtn').disabled=pick2.size!==2;
   $('#cmpBtn').textContent=pick2.size===2?'Comparar las 2 sesiones':`Marca 2 sesiones para comparar (${pick2.size}/2)`;
 }
 $('#histList').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;if(c.checked){if(pick2.size>=2){c.checked=false;return}pick2.add(c.dataset.id)}else pick2.delete(c.dataset.id);renderHistory()});
@@ -404,6 +404,6 @@ $('#cmpBtn').onclick=()=>{
 
 // ---------- inicio ----------
 try{const v=localStorage.getItem('ct.lim');if(v){$('#lim').value=v;st.limit=+v||null}}catch(e){}
-let start='hand';try{const m=localStorage.getItem('ct.mode');if(m&&(MODES[m]||m==='flow'))start=m}catch(e){}
+let start='hand';try{const m=localStorage.getItem('ct.mode');if(m&&MODES[m])start=m}catch(e){}
 setMode(start);
 })();

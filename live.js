@@ -156,17 +156,15 @@
   session=null;clearTimeout(s.timer);s.stream?.getTracks().forEach(t=>t.stop());
   camera.pause();camera.srcObject=null;window.speechSynthesis?.cancel();
   $('#liveStage').hidden=stop.hidden=true;start.hidden=false;
-  $('#lens').disabled=$('#liveAngle').disabled=false;$('#bodyUI').hidden=CT.st.mode==='flow';
+  $('#lens').disabled=$('#liveAngle').disabled=false;$('#setupLive').hidden=$('#localNote').hidden=false;
   msg.textContent=note;CT.st.live=false;window.Training?.end()
  }
- function syncAngle(){
-  window.Training?.progress();
-  if(CT.st.mode==='hand')$('#howS').textContent=($('#liveAngle').value==='front'?'De frente':'De lado')+' · Lente a la altura de la cadera, a 3–4 m.';
- }
- $('#liveAngle').onchange=syncAngle;
- CT.liveMode=m=>{
-  end();$('#live').hidden=m!=='hand';
-  $('#liveAngle').value=CT.st.viewSel==='front'?'front':'side';syncAngle()
+ CT.stopCamera=end;
+ $('#liveAngle').onchange=()=>{
+  const front=$('#liveAngle').value==='front';
+  $('#progressAngle').value=$('#liveAngle').value;
+  $('#placement').innerHTML=CTGuide.setup(front);
+  window.Training?.progress()
  };
  async function frame(s){
   if(s!==session)return;
@@ -187,7 +185,7 @@
   const s=session={angle:$('#liveAngle').value,update:coachSession()};
   window.Training?.begin(s.angle,say);CT.pause();CT.st.live=true;start.hidden=true;stop.hidden=false;
   $('#lens').disabled=$('#liveAngle').disabled=true;
-  $('#bodyUI').hidden=true;msg.textContent='Esperando permiso de cámara…';
+  $('#setupLive').hidden=$('#localNote').hidden=true;msg.textContent='Esperando permiso de cámara…';
   sound();say('Activando cámara');
   try{
    const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:$('#lens').value},width:{ideal:960},height:{ideal:720},frameRate:{ideal:24}}});
@@ -207,5 +205,5 @@
  stop.onclick=()=>end();
  window.addEventListener('pagehide',()=>end());
  document.addEventListener('visibilitychange',()=>{if(document.hidden)end()});
- CT.liveMode(CT.st.mode);
+ $('#liveAngle').onchange();
 })();

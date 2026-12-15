@@ -27,13 +27,14 @@
   return ({tech:short,kind:'Vamos, '+short,calm:'Con calma, '+short,strict:'Ahora, '+short})[$('#styleCoach').value]
  }
  function progress(){
-  const list=history.filter(x=>x.view===$('#liveAngle').value);
+  const list=history.filter(x=>x.view===$('#progressAngle').value);
   const today=list.filter(x=>new Date(x.date).toDateString()===new Date().toDateString());
   const recent=list.slice(-10),counts={};
   recent.forEach(x=>x.issues.forEach(k=>counts[k]=(counts[k]||0)+1));
   const top=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
   $('#pattern').textContent=top&&counts[top]>=2?CTModes.hand.ISS[top].t+' en '+counts[top]+' de los últimos '+recent.length+' intentos. '+CTModes.hand.ISS[top].c:list.length?'Aún no hay un error repetido en los últimos intentos.':'Todavía no hay intentos guardados desde este ángulo.';
   const best=list.reduce((b,x)=>!b||x.clean>b.clean?x:b,null);
+  $('#compareLive').hidden=!list.length;
   $('#compareLive').innerHTML=[['Primero',list[0]],['Mejor',best],['Último de hoy',today[today.length-1]]].map(([name,x])=>'<article>'+name+'<strong>'+(x?Number(x.sec).toFixed(1)+' s · '+Math.round(x.pct)+'%':'—')+'</strong>'+(x?new Date(x.date).toLocaleDateString('es'):'')+'</article>').join('');
   $('#forgetLive').hidden=!history.length
  }

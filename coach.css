@@ -60,3 +60,61 @@
  #gBody .angles button{flex:1;justify-content:center;padding:0 4px}
  #gNav{padding:6px 14px}
 }
+
+/* Navegación principal */
+.mast,.mainTabs{background:var(--bg)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:10px;gap:8px}
+.mast h1{font-size:clamp(20px,5.8vw,28px);letter-spacing:-.04em}
+.mast h1 span{font-weight:450;color:var(--mute)}
+.mast #gOpen{font-size:14px;padding:0 12px;background:var(--card);color:var(--ink);border-color:var(--line)}
+#gOpen svg{color:#3b9fce}
+.mainTabs{position:sticky;top:0;z-index:12;border-bottom:1px solid var(--line)}
+.mainTabs .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding-bottom:6px}
+.mainTabs button{background:none;border:0;justify-content:center;gap:8px;color:var(--mute)}
+.mainTabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mainTabs button[aria-selected=true],.switcher button[aria-pressed=true],#flowUI .fltabs button[aria-selected=true]{background:light-dark(#133455,#a3dbfb);color:light-dark(#fff,#0b233b);border-color:transparent}
+.wrap{max-width:1040px}
+main.wrap{padding-block:16px 28px}
+#live,#optionsLive,#progress{max-width:620px;margin:0 auto;border:0;padding:0;background:none}
+#live h2,#optionsLive h2{font-size:23px;letter-spacing:-.025em;margin:0 0 12px}
+#placement{background:#10243b;border-radius:16px;overflow:hidden}
+#placement svg{display:block;margin:auto;width:100%;max-height:clamp(174px,34vh,278px)}
+#setupLive .liveControls,.launch,.switcher,#flowUI .fltabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.launch{grid-template-columns:1.7fr 1fr}
+#live .launch button{justify-content:center;min-height:50px;font-size:16px}
+#liveMsg{grid-column:1/-1;text-align:center;font-size:16px}
+#liveMsg:empty,.status:empty,#soundInfo:empty{display:none}
+#live #localNote,#live #replayInfo,#optionsLive small,#offline{color:var(--mute);font-size:13px;display:block}
+#liveStart::before{content:"";width:10px;height:10px;border:2px solid #10223a;border-radius:50%}
+#optionsLive .prefs{margin:12px 0 16px}
+#optionsLive .prefs label{color:var(--mute)}
+#optionsLive #soundTest{margin:14px 0 0}
+#progressLive, #histSec{border:0;margin:10px 0}
+.switcher button,#flowUI .fltabs button{padding-inline:4px;justify-content:center}
+.transport{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%}
+#bodyUI .bar{padding-top:0}
+#bodyUI .bar>*{justify-content:center}
+#bodyUI label.btn.main,#flowUI label.btn.main{color:#10223a;background:#ff994d;border:0}
+#flowUI .fltabs{margin:0}
+#flowUI{padding:0}
+#progressLive #compareLive{grid-template-columns:repeat(3,1fr);gap:6px}
+#compareLive article{background:var(--card);font-size:13px;padding:10px}
+#compareLive strong{font-size:17px}
+@media(max-width:650px){
+ .mainTabs .wrap{padding-inline:8px;gap:2px}
+ .mainTabs button{flex-direction:column;gap:4px;padding:6px 0;font-size:12px}
+ .mast #gOpen{font-size:13px;gap:6px;padding:0 8px}
+ #bodyUI .bar>*:not(.transport,.prog,.status),.transport>*{flex:1 1 42%;padding-inline:6px}
+ #bodyUI .bar select{width:100%}
+ #bodyUI .stages{grid-template-columns:1fr 1fr;gap:6px}
+ #bodyUI .lab{font-size:11px;left:4px;top:4px;padding:2px 5px}
+ #bodyUI .figs{grid-template-columns:1fr 1fr}
+ #bodyUI .fig b{font-size:21px}
+ #bodyUI .fig.hi{grid-column:1/-1}
+ #optionsLive .prefs{grid-template-columns:1fr}
+ #optionsLive .prefs label{display:grid;grid-template-columns:1fr 1.7fr;align-items:center}
+ .switcher button{font-size:14px}
+}
+@media(max-width:355px){.mast h1 span{display:none}.mainTabs button{font-size:11px}}
+
+#compareLive[hidden]+small{display:none}
