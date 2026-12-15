@@ -1,5 +1,5 @@
 const assets=["./wake.js","./diag.js","./progress.js","./backup.js","./i18n.js","./i18n-en.js","./theme.js","./library.js","./coach-maskable-512.png","./fonts/outfit-latin-600-normal.woff2","./fonts/outfit-latin-700-normal.woff2","./fonts/inter-latin-400-normal.woff2","./fonts/inter-latin-500-normal.woff2","./fonts/inter-latin-600-normal.woff2","./session.js","./tabs.js","./orbit.js","./training.js","./coach.css","./framing.js","./live.js","./", "./coach-180.png", "./coach-192.png", "./coach-512.png", "./index.html", "./core.js", "./flow.js", "./guide.js", "./modes.js", "./manifest.webmanifest", "./pose.js", "./pose_landmark_full.tflite", "./pose_solution_packed_assets.data", "./pose_solution_packed_assets_loader.js", "./pose_solution_simd_wasm_bin.js", "./pose_solution_simd_wasm_bin.wasm", "./pose_solution_wasm_bin.js", "./pose_solution_wasm_bin.wasm", "./pose_web.binarypb", "./offline.js"];
-const CACHE='coach-tecnica-v17';
+const CACHE='coach-tecnica-v18';
 const urls=assets.map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);

@@ -158,7 +158,7 @@ function drawTL(){
 const T=()=>st.demo?st.clock:vid.currentTime;
 function seek(t){const dur=st.res.length/st.rate;t=Math.max(0,Math.min(Math.max(0,dur-.001),t));if(st.demo)st.clock=t;else if(st.file)vid.currentTime=t;draw(t)}
 CT.seek=seek;
-function setPlay(p){st.playing=p&&st.res.length>0;$('#play').textContent=st.playing?'❚❚ Pausa':'▶ Play';if(!st.demo&&st.file){vid.playbackRate=+$('#speed').value;st.playing?vid.play().catch(()=>{}):vid.pause()}}
+function setPlay(p){st.playing=p&&st.res.length>0;$('#play').textContent=st.playing?'❚❚':'▶';$('#play').setAttribute('aria-label',st.playing?'Pausa':'Reproducir');if(!st.demo&&st.file){vid.playbackRate=+$('#speed').value;st.playing?vid.play().catch(()=>{}):vid.pause()}}
 let last=0;
 function loop(ts){const dt=(ts-last)/1000;last=ts;
   if(CT.page==='bodyUI'&&st.playing&&st.demo){st.clock+=dt*+$('#speed').value;if(st.clock>=st.res.length/st.rate)st.clock=0}

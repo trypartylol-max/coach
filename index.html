@@ -140,10 +140,10 @@ label.btn.main{background:var(--or);border-color:var(--or);color:#fff}
     <label class="btn main">Subir video<input id="file" type="file" accept="video/*"></label>
     <button id="demoToggle">Ver ejemplo</button>
     <div class="transport" hidden>
-    <button id="play" aria-label="Reproducir">▶ Play</button>
-    <select id="speed" aria-label="Velocidad"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select>
-    <button id="prev" aria-label="Fotograma anterior">−1 fotograma</button>
-    <button id="next" aria-label="Fotograma siguiente">+1 fotograma</button>
+    <button id="prev" class="tp" aria-label="Fotograma anterior" title="Fotograma anterior">−1</button>
+    <button id="play" class="tp" aria-label="Reproducir">▶</button>
+    <button id="next" class="tp" aria-label="Fotograma siguiente" title="Fotograma siguiente">+1</button>
+    <select id="speed" class="tp" aria-label="Velocidad"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select>
     <button id="export" hidden>Exportar comparación</button>
     <button id="saveBtn" hidden>Guardar en historial</button>
     </div>

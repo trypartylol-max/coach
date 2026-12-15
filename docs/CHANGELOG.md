@@ -3,6 +3,10 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-15 · v18 · Controles de reproducción compactos
+- En la pestaña Videos, los controles van en una sola fila: −1 · ▶/❚❚ · +1 · velocidad. Los nombres completos se mantienen en las etiquetas de accesibilidad.
+- Exportar y Guardar siguen debajo, sin cambios. Probado en navegador (español/inglés, móvil y escritorio); sin probar en iPhone.
+
 ## 2026-12-15 · v17 · Fase 3 (3/4) — Biblioteca de ejercicios (restauración: `restauracion/antes-biblioteca` = d71a52e)
 - El botón de la cabecera pasa a ser **Biblioteca** (library.js). Cada ejercicio tiene dos vistas: **Técnica** (nueva) y **Cómo grabar** (la guía de siempre). La app recuerda la última vista.
 - Ficha de Técnica: nivel (rehabilitación → avanzado), **mapa muscular** delante/detrás con músculos principales y secundarios, claves de técnica, **errores frecuentes ilustrados** (figura correcta vs. error, con la misma corrección que usa el coach), **progresiones y regresiones** en escalera. Fichas: handstand, flexiones, dominadas, fondos, sentadillas, sentadilla/zancada/subida a escalón (rodilla, con aviso de fisio) y postura DJ (con ejercicios compensatorios).
