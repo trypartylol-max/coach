@@ -3,6 +3,11 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-15 · v13 · Fase 3 (1/4) — Copias de seguridad (restauración: `restauracion/antes-copias` = 6c170e4)
+- Ajustes → **Copia de seguridad** (backup.js): «Guardar copia» crea un JSON con intentos en vivo, sesiones, notas y ajustes (en iPhone abre el menú de compartir → Guardar en Archivos). «Restaurar copia» muestra qué contiene y permite **Combinar** (añade lo que falte; notas distintas del mismo día se juntan) o **Reemplazar todo**, con confirmación.
+- Recordatorio en Progreso si hay datos y no hay copia en 14 días.
+- Estado: probado en navegador (guardar, combinar, reemplazar, archivo inválido); sin probar en iPhone.
+
 ## 2026-12-15 · v12 · Fase 2 — Entender tu progreso (restauración: `restauracion/antes-fase-2` = 9fae792)
 - Progreso → nueva vista **Resumen** (progress.js), sin tocar motor, correcciones, encuadre, voz ni replay: solo lee los datos ya guardados.
   - **Récords personales:** más tiempo invertido, mejor tiempo en buena línea, mejor % en línea (intentos ≥ 2 s), racha de días (mejor y actual), más intentos en un día, mejor handstand en video.
