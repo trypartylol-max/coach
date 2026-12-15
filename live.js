@@ -32,8 +32,91 @@
   voice=!voice;$('#muteCoach').textContent=voice?'Silenciar':'Activar sonido';$('#soundTest').disabled=!voice;
   if(!voice)window.speechSynthesis?.cancel();else{sound();say('Sonido activado')}
  };
+ // Comprueba el espacio antes de la entrada. Las coordenadas están normalizadas.
+ const tips={
+  search:'Ponte de pie a tres o cuatro metros del móvil',
+  far:'Acércate un poco al móvil',
+  close:'Aléjate un poco para dejar espacio arriba y abajo',
+  feet:'No veo bien tus pies. Deja más suelo en la imagen',
+  head:'Falta espacio arriba. Deja más aire sobre la cabeza',
+  hands:'No veo bien tus manos. Deja los brazos visibles',
+  center:'Muévete hacia el centro de la imagen',
+  clear:'Comprueba que se vean tus brazos y piernas',
+  ready:'Perfecto, estás en cuadro'
+ };
+ function framingCheck(lm,view){
+  if(!lm||lm.length<33)return 'search';
+  const seen=i=>lm[i].visibility>=.55&&Number.isFinite(lm[i].x)&&Number.isFinite(lm[i].y);
+  const inside=i=>seen(i)&&lm[i].x>.015&&lm[i].x<.985&&lm[i].y>.015&&lm[i].y<.985;
+  const sides=[0,1].map(d=>[11,13,15,23,25,27].map(i=>i+d));
+  const score=a=>a.reduce((sum,i)=>sum+(seen(i)?1:0),0);
+  const near=score(sides[0])>=score(sides[1])?0:1;
+  const s=lm[11+near],hip=lm[23+near];
+  if(!seen(11+near)||!seen(23+near))return 'search';
+  // El torso inclinado o invertido deja el control al entrenador de técnica.
+  if(hip.y<=s.y||Math.abs(hip.x-s.x)>1.3*(hip.y-s.y))return 'motion';
+  const ds=view==='front'?[0,1]:[near];
+  const x=(hip.x+s.x)/2;
+  if(x<.28||x>.72)return 'center';
+  const torso=hip.y-s.y;
+  if(torso>.32)return 'close';
+  const feet=ds.flatMap(d=>[27+d,29+d,31+d]);
+  const face=[0,7,8].filter(seen);
+  const bottom=Math.max(...feet.filter(seen).map(i=>lm[i].y));
+  const top=Math.min(...face.map(i=>lm[i].y));
+  if(bottom-top>.79)return 'close';
+  if(ds.some(d=>!inside(27+d)||![29+d,31+d].some(inside))||bottom>.96)return 'feet';
+  if(!face.length||top<.09)return 'head';
+  if(ds.some(d=>!inside(15+d)))return 'hands';
+  const joints=ds.flatMap(d=>sides[d]);
+  if(joints.some(i=>!inside(i)))return 'clear';
+  if(joints.some(i=>lm[i].x<.05||lm[i].x>.95))return 'center';
+  if(bottom-top<.40)return 'far';
+  // Reserva la longitud de los brazos por encima de los hombros.
+  const reach=Math.max(...ds.map(d=>Math.abs(lm[11+d].y-lm[13+d].y)+Math.abs(lm[13+d].y-lm[15+d].y)));
+  if(s.y<Math.max(torso*1.12,reach)+.04||ds.some(d=>lm[15+d].y<.045))return 'head';
+  return 'ready'
+ }
+ function coachSession(){
+  const technique=feedback();
+  let candidate='',since=0,previous=0,lastVoice=-Infinity,lastTip='',active=false,confirmed=false;
+  const badge=$('#frameState');
+  return (lm,w,h,view,t)=>{
+   const key=classify(lm,w,h,view);
+   const pose=key==='lost'||key==='wait'?framingCheck(lm,view):'motion';
+   if(pose!==candidate||t-previous>1400){candidate=pose;since=t}
+   previous=t;
+   const age=t-since;
+   if(pose==='motion'){
+    if(!active)window.speechSynthesis?.cancel();
+    active=true;badge.textContent='Técnica';badge.dataset.ok='true';
+    technique(key,t);return
+   }
+   if(active){
+    // Una pérdida de detección no significa que haya terminado la vertical.
+    if(pose==='search'||age<1000){
+     technique('lost',t);
+     if(age>600){badge.textContent='Sin seguimiento';badge.dataset.ok='false'}
+     return
+    }
+    active=false
+   }
+   if(age<(pose==='search'?2400:850))return;
+   const ok=pose==='ready';
+   badge.textContent=ok?'En cuadro':'Ajusta el encuadre';badge.dataset.ok=String(ok);
+   msg.textContent=ok?'En cuadro · Esperando la vertical':tips[pose];
+   if(ok){
+    if(!confirmed){say(tips.ready);confirmed=true;lastTip='';lastVoice=t}
+   }else{
+    confirmed=false;
+    if(t-lastVoice>=(lastTip===pose?12000:4000)){
+     say(tips[pose]);lastTip=pose;lastVoice=t
+    }
+   }
+  }
+ }
  function feedback(){
-  let state='',since=0,last=-Infinity,prev=0,correcting=false,ready=false,missing=false;
+  let state='',since=0,last=-Infinity,prev=0,correcting=false;
   return (key,t)=>{
    if(t-prev>1400){state='';correcting=false}
    prev=t;
@@ -43,12 +126,9 @@
     if(age>450){
      correcting=false;
      msg.textContent=key==='lost'?'Buscando el cuerpo completo…':'En cuadro · Esperando la vertical';
-     if(key==='wait'&&!ready){say('Estás en cuadro');ready=true}
-     if(key==='lost'&&age>3000&&!missing){say('Revisa el encuadre');missing=true;ready=false}
     }
     return
    }
-   missing=false;
    if(age<550){msg.textContent='Analizando la línea…';return}
    msg.textContent=cues[key]||'Buena línea';
    if(key==='good'){
@@ -88,7 +168,7 @@
     s.time=camera.currentTime;
     const lm=await CT.track(camera);
     if(session!==s)return;
-    s.update(classify(lm,camera.videoWidth,camera.videoHeight,s.angle),performance.now())
+    s.update(lm,camera.videoWidth,camera.videoHeight,s.angle,performance.now())
    }
    s.timer=setTimeout(()=>frame(s),65)
   }catch{if(session===s)end('Falló el análisis. Detén otras apps de cámara y vuelve a intentar.')}
@@ -96,7 +176,7 @@
  start.onclick=async()=>{
   if(session||CT.st.exporting||CT.st.loading){msg.textContent='Espera a que termine el análisis o la exportación.';return}
   if(!navigator.mediaDevices?.getUserMedia){msg.textContent='Abre Coach por HTTPS en Safari o Chrome para usar la cámara.';return}
-  const s=session={angle:$('#liveAngle').value,update:feedback()};
+  const s=session={angle:$('#liveAngle').value,update:coachSession()};
   CT.pause();CT.st.live=true;start.hidden=true;stop.hidden=false;
   $('#lens').disabled=$('#liveAngle').disabled=true;
   $('#bodyUI').hidden=true;msg.textContent='Esperando permiso de cámara…';
@@ -108,6 +188,7 @@
    const track=stream.getVideoTracks()[0];
    track.onended=()=>{if(session===s)end('Se interrumpió la cámara.')};
    camera.style.transform=(track.getSettings?.().facingMode||$('#lens').value)==='user'?'scaleX(-1)':'';
+   $('#frameState').textContent='Comprobando encuadre';$('#frameState').dataset.ok='false';
    $('#liveStage').hidden=false;camera.srcObject=stream;camera.muted=true;
    msg.textContent='Preparando el detector…';await camera.play();
    if(session!==s)return;
