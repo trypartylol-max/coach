@@ -3,6 +3,12 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-15 · v14 · Idioma inglés (restauración: `restauracion/antes-ingles` = ff621b2)
+- Ajustes → **Idioma · Language**: Español (por defecto) o English. Cambia y recarga.
+- Capa de traducción aparte (i18n.js + i18n-en.js generado por tools/i18n_en.py, ~640 textos + reglas para textos con números). Traduce la interfaz al mostrarse, **la voz** (frases en inglés con voz en-US), textos dibujados en el video exportado, avisos y fechas. El motor, las correcciones, el encuadre y el replay no se han modificado: en español la app funciona exactamente igual.
+- El informe de Diagnóstico se queda en español (es para soporte).
+- Estado: probado en navegador (interfaz completa recorrida en inglés: textos sin traducir = 0 salvo el informe; voz en inglés; vuelta a español); sin probar en iPhone. Pendiente: hebreo (requiere diseño de derecha a izquierda).
+
 ## 2026-12-15 · v13 · Fase 3 (1/4) — Copias de seguridad (restauración: `restauracion/antes-copias` = 6c170e4)
 - Ajustes → **Copia de seguridad** (backup.js): «Guardar copia» crea un JSON con intentos en vivo, sesiones, notas y ajustes (en iPhone abre el menú de compartir → Guardar en Archivos). «Restaurar copia» muestra qué contiene y permite **Combinar** (añade lo que falte; notas distintas del mismo día se juntan) o **Reemplazar todo**, con confirmación.
 - Recordatorio en Progreso si hay datos y no hay copia en 14 días.

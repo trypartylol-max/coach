@@ -10,7 +10,7 @@
  const keyDate=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
  const fmtDay=k=>cap(keyDate(k).toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'}));
- const s1=n=>Number(n).toFixed(1).replace('.',',');
+ const s1=n=>{const t=Number(n).toFixed(1);return window.CTi18n?.lang==='en'?t:t.replace('.',',')};
  const ISS=CTModes.hand.ISS;
  let notes=read(NKEY,{}),month=new Date(),sel=dayKey(Date.now()),span='week';
  month.setDate(1);
@@ -78,7 +78,7 @@
   $('#calTitle').textContent=cap(month.toLocaleDateString('es',{month:'long',year:'numeric'}));
   const first=new Date(month.getFullYear(),month.getMonth(),1),lead=(first.getDay()+6)%7;
   const n=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),today=dayKey(Date.now());
-  let h=['L','M','X','J','V','S','D'].map(d=>`<span class="wd" aria-hidden="true">${d}</span>`).join('');
+  let h=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString('es',{weekday:'narrow'}).toUpperCase()).map(d=>`<span class="wd" aria-hidden="true">${d}</span>`).join('');
   for(let i=0;i<lead;i++)h+='<span></span>';
   for(let d=1;d<=n;d++){
    const k=month.getFullYear()+'-'+pad(month.getMonth()+1)+'-'+pad(d),v=D.days[k],c=v?v.live.length+v.vids.length:0;
