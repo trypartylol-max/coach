@@ -72,7 +72,7 @@
 .mainTabs .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding-bottom:6px}
 .mainTabs button{background:none;border:0;justify-content:center;gap:8px;color:var(--mute)}
 .mainTabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mainTabs button[aria-selected=true],.switcher button[aria-pressed=true],#flowUI .fltabs button[aria-selected=true]{background:light-dark(#133455,#a3dbfb);color:light-dark(#fff,#0b233b);border-color:transparent}
+.mainTabs button[aria-selected=true],.switcher button[aria-pressed=true],#flowUI .fltabs button[aria-selected=true]{background:#133455;background:light-dark(#133455,#a3dbfb);color:#fff;color:light-dark(#fff,#0b233b);border-color:transparent}
 .wrap{max-width:1040px}
 main.wrap{padding-block:16px 28px}
 #live,#optionsLive,#progress{max-width:620px;margin:0 auto;border:0;padding:0;background:none}
@@ -128,10 +128,10 @@ main.wrap{padding-block:16px 28px}
 #durationBtn{border:0;color:var(--ink)}
 #durationBtn:disabled{opacity:1;cursor:default}
 #runBreak,#resetBreak{flex:1}
-#runBreak{color:light-dark(#144b65,#aee4ff);background:light-dark(#d5eef9,#183855);border:0}
+#runBreak{color:#144b65;color:light-dark(#144b65,#aee4ff);background:#d5eef9;background:light-dark(#d5eef9,#183855);border:0}
 #breakBar[data-state=running]::after,#breakBar[data-state=paused]::after{content:"";position:absolute;bottom:0;left:0;width:var(--remaining);height:3px;background:var(--sky)}
 #breakState{font-weight:600;font-size:14px;text-align:center;flex-basis:100%}
-#breakBar[data-state=done] #breakState{color:light-dark(#087154,#6cecc4)}
+#breakBar[data-state=done] #breakState{color:#087154;color:light-dark(#087154,#6cecc4)}
 #breakState:empty{display:none}
 #breakDialog{background:var(--bg);color:var(--ink);width:min(380px,94%);border:1px solid var(--line);border-radius:18px;padding:20px;max-height:92dvh;overflow:auto}
 #breakDialog::backdrop{background:#031324ba}

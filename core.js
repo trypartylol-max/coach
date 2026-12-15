@@ -217,14 +217,17 @@ function makeDemo(){
 // ---------- pose (MediaPipe, todo en el navegador) ----------
 let pose=null,latest=null;
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('script'));document.body.appendChild(s)})}
+CT.perf=CT.perf||{};CT.perf.ms=[];CT.perf.errors=CT.perf.errors||[];
 async function getPose(){
   if(pose)return pose;
+  const tLoad=performance.now();
   if(!st.live)status('Cargando el modelo de pose (≈25 MB, solo la primera vez)…');
   if(!window.Pose)await loadScript('./pose.js');
   pose=new Pose({locateFile:f=>new URL('./'+f,document.baseURI).href});
   pose.setOptions({modelComplexity:1,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:.5,minTrackingConfidence:.5});
   pose.onResults(r=>{latest=r.poseLandmarks||null});
-  try{await pose.initialize()}catch(err){pose=null;throw err}
+  try{await pose.initialize()}catch(err){pose=null;CT.perf.errors.push('modelo: '+(err&&err.message||err));throw err}
+  CT.perf.modelMs=performance.now()-tLoad;
   return pose;
 }
 let pending=Promise.resolve();
@@ -237,7 +240,9 @@ CT.preparePose=()=>serial(getPose);
 CT.track=image=>serial(async()=>{
  const model=await getPose();
  latest=null;
+ const t0=performance.now();
  await model.send({image});
+ const ms=CT.perf.ms;ms.push(performance.now()-t0);if(ms.length>120)ms.shift();
  return latest
 });
 CT.pause=()=>setPlay(false);
@@ -268,6 +273,7 @@ $('#file').addEventListener('change',async e=>{
       n++;bar.style.width=(n/total*100)+'%';
       if(n%5===0){const el=(performance.now()-t0)/1000,eta=el/n*(total-n);status(`Analizando ${fmt(t)} / ${fmt(dur)} · faltan ~${eta>90?Math.round(eta/60)+' min':Math.round(eta)+' s'}`)}
     }
+    CT.perf.video={frames:n,secs:(performance.now()-t0)/1000,size:st.dims.w+'×'+st.dims.h};
     prog.style.display='none';$('#cancel').hidden=true;
     st.frames=out;st.rate=rate;analyze();
     status((cancel?'Análisis detenido: muestro lo analizado. ':'Listo. ')+(vid.duration>md.maxDur?`Analicé los primeros ${fmt(md.maxDur)}. `:'')+'Dale a Play o toca una corrección para saltar a ese momento.');
@@ -381,9 +387,18 @@ $('#cmpBtn').onclick=()=>{
 };
 (async()=>{
   CT.downloads={save:async({filename,data})=>{
-    const link=document.createElement('a');link.href=URL.createObjectURL(data);link.download=filename;link.textContent='Descargar video';
     const old=$('#ctDownload');if(old){URL.revokeObjectURL(old.href);old.remove()}
+    $('#ctShare')?.remove();
+    const link=document.createElement('a');link.href=URL.createObjectURL(data);link.download=filename;link.textContent='Descargar video';
     link.id='ctDownload';$('#export').after(link);
+    // En iPhone la descarga puede abrir un visor sin salida; la hoja de compartir permite «Guardar video» en Fotos.
+    let file=null;try{file=new File([data],filename,{type:data.type||'video/mp4'})}catch{}
+    if(file&&navigator.canShare?.({files:[file]})){
+      const b=document.createElement('button');b.id='ctShare';b.className='main';b.textContent='Guardar o compartir';
+      b.onclick=()=>navigator.share({files:[file]}).catch(e=>{if(e&&e.name!=='AbortError')status('No se pudo abrir el menú de compartir. Usa «Descargar video».')});
+      $('#export').after(b);
+      if(CT.isIOS)link.hidden=true;
+    }
   }};
   render();
   try{

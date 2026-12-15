@@ -13,7 +13,8 @@
 <style>body{padding-bottom:env(safe-area-inset-bottom)}@media(max-width:600px){body select,body input{font-size:16px}#flRes img{max-width:100%}}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--mute:light-dark(#5a6b80,#93a4b8);--sky:#4fb3e8;--or:#ff7a1a;--ok:#1fbf8f;--line:light-dark(#dbe4ee,#1e2f45);--card:light-dark(#f4f8fc,#11223a);--stage:#0a1320}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#10223a;--mute:#5a6b80;--line:#dbe4ee;--card:#f4f8fc}@media(prefers-color-scheme:dark){:root{--bg:#0b1726;--ink:#e8eef6;--mute:#93a4b8;--line:#1e2f45;--card:#11223a}}}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
@@ -21,6 +22,8 @@ button,select,label.btn{font:600 15px Inter,system-ui,sans-serif;min-height:44px
 button:focus-visible,select:focus-visible,label.btn:focus-within,.tl:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 [hidden]{display:none!important}
+#diag{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}#diag h2{font-size:24px;margin-bottom:6px}.diagBtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#diagOut{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:60vh;overflow:auto}
+#ctShare{background:var(--or);border-color:var(--or);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -272,5 +275,6 @@ label.btn.main{background:var(--or);border-color:var(--or);color:#fff}
 <script src="framing.js"></script><script src="guide.js"></script>
 <script src="flow.js"></script>
 <script src="core.js"></script>
-<script src="orbit.js"></script><script src="training.js"></script><script src="live.js"></script><script src="tabs.js"></script><script src="session.js"></script><script src="./offline.js"></script></body>
+<script src="wake.js"></script>
+<script src="orbit.js"></script><script src="training.js"></script><script src="live.js"></script><script src="tabs.js"></script><script src="session.js"></script><script src="diag.js"></script><script src="./offline.js"></script></body>
 </html>

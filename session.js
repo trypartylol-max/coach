@@ -33,6 +33,7 @@
   const label=done?'Descanso terminado':state==='paused'?'En pausa':'';
   if($('#breakState').textContent!==label)$('#breakState').textContent=label;
   $('#breakBar').dataset.state=state;
+  state==='running'?CT.wake?.on('descanso'):CT.wake?.off('descanso');
   $('#breakBar').style.setProperty('--remaining',left/(seconds*10)+'%')
  }
  function tick(){
@@ -68,6 +69,7 @@
  const mute=$('#muteCoach');mute.setAttribute('aria-pressed','false');
  mute.addEventListener('click',()=>mute.setAttribute('aria-pressed',$('#soundTest').disabled?'true':'false'));
  function focusMode(on){
+  on?CT.wake?.on('pantalla-completa'):CT.wake?.off('pantalla-completa');
   live.classList.toggle('immersive',on);
   document.body.classList.toggle('trainingFocus',on);
   expand.setAttribute('aria-pressed',String(on));

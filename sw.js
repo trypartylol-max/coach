@@ -1,5 +1,5 @@
-const assets=["./session.js","./tabs.js","./orbit.js","./training.js","./coach.css","./framing.js","./live.js","./", "./coach-180.png", "./coach-192.png", "./coach-512.png", "./index.html", "./core.js", "./flow.js", "./guide.js", "./modes.js", "./manifest.webmanifest", "./pose.js", "./pose_landmark_full.tflite", "./pose_solution_packed_assets.data", "./pose_solution_packed_assets_loader.js", "./pose_solution_simd_wasm_bin.js", "./pose_solution_simd_wasm_bin.wasm", "./pose_solution_wasm_bin.js", "./pose_solution_wasm_bin.wasm", "./pose_web.binarypb", "./offline.js"];
-const CACHE='coach-tecnica-v10';
+const assets=["./wake.js","./diag.js","./session.js","./tabs.js","./orbit.js","./training.js","./coach.css","./framing.js","./live.js","./", "./coach-180.png", "./coach-192.png", "./coach-512.png", "./index.html", "./core.js", "./flow.js", "./guide.js", "./modes.js", "./manifest.webmanifest", "./pose.js", "./pose_landmark_full.tflite", "./pose_solution_packed_assets.data", "./pose_solution_packed_assets_loader.js", "./pose_solution_simd_wasm_bin.js", "./pose_solution_simd_wasm_bin.wasm", "./pose_solution_wasm_bin.js", "./pose_solution_wasm_bin.wasm", "./pose_web.binarypb", "./offline.js"];
+const CACHE='coach-tecnica-v11';
 const urls=assets.map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -10,7 +10,11 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  }
  await self.skipWaiting();
 })()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+// Borra las cachés de versiones anteriores (cada una ocupa ~25 MB).
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(k.startsWith('coach-tecnica-')&&k!==CACHE)await caches.delete(k);
+ await self.clients.claim();
+})()));
 self.addEventListener('message',e=>{if(e.data==='check')e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  const found=new Set((await cache.keys()).map(r=>r.url));

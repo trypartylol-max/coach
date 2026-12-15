@@ -155,6 +155,7 @@
   const s=session;if(!s)return;
   session=null;clearTimeout(s.timer);s.stream?.getTracks().forEach(t=>t.stop());
   camera.pause();camera.srcObject=null;window.speechSynthesis?.cancel();
+  CT.wake?.off('camara');if(CT.perf?.live)CT.perf.live.secs=(performance.now()-CT.perf.live.t0)/1000;
   $('#liveStage').hidden=stop.hidden=true;start.hidden=false;
   $('#lens').disabled=$('#liveAngle').disabled=false;$('#setupLive').hidden=$('#localNote').hidden=false;
   msg.textContent=note;CT.st.live=false;window.Training?.end()
@@ -174,6 +175,7 @@
     const input=window.Training?.source(camera)||camera;
     const lm=await CT.track(input);
     if(session!==s)return;
+    const L=CT.perf.live;if(L){L.frames++;L.secs=(performance.now()-L.t0)/1000}
     s.update(lm,camera.videoWidth,camera.videoHeight,s.angle,performance.now())
    }
    s.timer=setTimeout(()=>frame(s),65)
@@ -199,6 +201,9 @@
    msg.textContent='Preparando el detector…';await camera.play();
    if(session!==s)return;
    await CT.preparePose();if(session!==s)return;
+   const set=track.getSettings?.()||{};
+   CT.perf.live={t0:performance.now(),frames:0,secs:0,cam:(set.width||camera.videoWidth)+'×'+(set.height||camera.videoHeight)+(set.frameRate?' a '+Math.round(set.frameRate)+' fps':'')+(set.facingMode?' · '+set.facingMode:'')};
+   CT.wake?.on('camara');
    msg.textContent='Buscando el cuerpo completo…';frame(s)
   }catch(e){if(session===s)end(e.name==='NotAllowedError'?'Permite el acceso a Cámara en los ajustes del sitio.':s.stream?'No arrancó el detector. Comprueba la conexión y vuelve a intentar.':'Cámara no disponible. Cierra otras apps que la estén usando.')}
  };
@@ -206,4 +211,5 @@
  window.addEventListener('pagehide',()=>end());
  document.addEventListener('visibilitychange',()=>{if(document.hidden)end()});
  $('#liveAngle').onchange();
+ if(CT.isIOS)$('#localNote').textContent='Análisis en tu iPhone, sin micrófono. Desactiva el modo silencio para oír la voz y los tonos.';
 })();
