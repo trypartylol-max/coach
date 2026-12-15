@@ -3,6 +3,11 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-15 · Licencias
+- Nuevo `LICENSE` (MIT) para el código propio de Coach.
+- Nuevo `THIRD_PARTY_NOTICES.md` y `LICENSES/Apache-2.0.txt`: avisos de MediaPipe Pose y Closure Library (Apache 2.0) y de las fuentes Inter y Outfit (OFL).
+- Solo documentación; la app no cambia.
+
 ## 2026-12-15 · v19 · Fase 3 (4/4) — Personalización (restauración: `restauracion/antes-favoritos` = 7642d93)
 - **Favoritos:** botón ☆/★ en cada ficha de la Biblioteca. Los favoritos aparecen como accesos rápidos arriba en Videos; un toque cambia de disciplina y ejercicio.
 - **Abrir la app en** (Ajustes): En vivo, Videos, Estudio, Progreso o la última usada.
