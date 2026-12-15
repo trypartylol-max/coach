@@ -89,19 +89,19 @@ function render(){
   const g=G.find(x=>x.id===cur)||G[0];
   const front=angle?angle==='front':g.m==='knee'||g.sub==='pull';
   $('#gNav').innerHTML=matchMedia('(max-width:700px)').matches?
-   '<select aria-label="Ejercicio de la guía">'+G.map(x=>`<option value="${x.id}" ${x.id===cur?'selected':''}>${x.f} · ${x.t}</option>`).join('')+'</select>':folders.map(f=>`<div class="gf"><span class="gfn"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="currentColor" opacity=".85"/></svg>${f}</span>${G.filter(x=>x.f===f).map(x=>`<button data-g="${x.id}" aria-current="${x.id===cur}">${x.t}</button>`).join('')}</div>`).join('');
-  $('#gBody').innerHTML=(g.m!=='flow'?`<h3>${g.t}</h3>${framing(g,front)}`:`<div class="ghead">${fig(g.fig)}<div><p class="gfold">${g.f}</p><h3>${g.t}</h3><p class="gview">Ángulo: <b>${g.view}</b></p><p>${g.s}</p></div></div>`)+`
+   '<select aria-label="Ejercicio de la guía">'+G.map(x=>`<option value="${x.id}" ${x.id===cur?'selected':''}>${x.f===x.t?x.t:x.f+' · '+x.t}</option>`).join('')+'</select>':folders.map(f=>`<div class="gf"><span class="gfn"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3h6l2 2h10v10H1z" fill="currentColor" opacity=".85"/></svg>${f}</span>${G.filter(x=>x.f===f).map(x=>`<button data-g="${x.id}" aria-current="${x.id===cur}">${x.t}</button>`).join('')}</div>`).join('');
+  $('#gBody').innerHTML=(g.m!=='flow'?`<h3 class="exerciseTitle">${g.t}</h3>${framing(g,front)}`:`<div class="ghead">${fig(g.fig)}<div><p class="gfold">${g.f}</p><h3>${g.t}</h3><p class="gview">Ángulo: <b>${g.view}</b></p><p>${g.s}</p></div></div>`)+`
    ${g.id==='hand'?`<details id="scene"><summary>Explorar en 3D · ${front?'De frente':'De lado'}</summary><canvas id="orbit" width="640" height="380" aria-label="Posición de cámara, campo de visión y vertical"></canvas><label>Arrastra para girar la escena<input id="spin" aria-label="Girar la escena" type="range" min="0" max="360" value="28"></label></details>`:''}
+   <button class="main" id="gUse">${g.m==='flow'?'Usar este modo':front?'Usar vista de frente':'Usar vista de lado'}</button>
    <details><summary>Instrucciones y otros ángulos</summary><ol>${g.how.map(x=>`<li>${x}</li>`).join('')}</ol>
    ${g.alt?`<h4>Alternativa</h4><p>${g.alt}</p>`:''}
-   </details><h4>Qué mide</h4><p>${g.mide}</p>
+   </details><details><summary>Qué mide y qué evitar</summary><p>${g.mide}</p>
    <h4>Evita</h4><ul>${g.evita.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <p class="gall"><b>Siempre:</b> cámara fija (trípode o apoyada), sin zoom ni filtros, un solo plano sin cortes, buena luz y ropa que contraste con el fondo. Graba a velocidad normal.</p>
-   <button class="main" id="gUse">Usar este ejercicio</button>`;
+   <p class="gall"><b>Siempre:</b> cámara fija (trípode o apoyada), sin zoom ni filtros, un solo plano sin cortes, buena luz y ropa que contraste con el fondo. Graba a velocidad normal.</p></details>`;
   if(g.id==='hand'&&window.mountOrbit)$('#scene').ontoggle=()=>{if($('#scene')?.open)mountOrbit(front)};
 }
 function idFor(m,sub){if(m==='flow')return 'flow-'+(window.CTFlow?CTFlow.cur:'audio');if(m==='cali')return 'cali-'+sub;if(m==='knee')return 'knee-'+sub;return m}
-function open(id){angle=id==='hand'&&$('#liveAngle')?$('#liveAngle').value:null;cur=G.some(x=>x.id===id)?id:'hand';render();const d=$('#guide');d.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#gClose').focus(),0)}
+function open(id){angle=id==='hand'&&$('#liveAngle')?$('#liveAngle').value:null;cur=G.some(x=>x.id===id)?id:'hand';render();$('#gBody').scrollTop=0;const d=$('#guide');d.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#gClose').focus(),0)}
 function close(){$('#guide').hidden=true;document.body.style.overflow='';$('#gOpen').focus()}
 $('#gNav').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b){angle=null;cur=b.dataset.g;render();$('#gBody').scrollTop=0}});
 $('#gNav').onchange=e=>{cur=e.target.value;angle=null;render();$('#gBody').scrollTop=0};
@@ -110,5 +110,6 @@ $('#gClose').onclick=close;
 $('#guide').addEventListener('click',e=>{if(e.target.id==='guide')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#guide').hidden)close()});
 $('#gOpen').onclick=()=>open(idFor(CT.st.mode,CT.st.sub[CT.st.mode]));
+if(window.location?.hash==='#como-grabar')window.addEventListener('load',()=>open('hand'));
 window.CTGuide={open,idFor,summary:id=>(G.find(x=>x.id===id)||{}),fig};
 })();

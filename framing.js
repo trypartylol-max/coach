@@ -51,8 +51,80 @@ window.framing=(g,front)=>{
  <path d="M68 81H192M182 72L192 81L182 90" fill="none" stroke="#81e8f2" stroke-width="3"/>
  <g transform="translate(238 81) rotate(${front?-90:0})"><rect x="-32" y="-11" width="64" height="25" rx="12" fill="#ff8841"/><circle r="16" fill="#efb18c"/><path d="M-15 -6Q0 -24 15 -6Q22 18 0 18Q-20 17 -15 -6" fill="#442f28"/><path d="M-6 -25L0 -34L6 -25Z" fill="#ffb576"/></g>
  <text x="235" y="146" fill="#ffd3ad" font-size="13" text-anchor="middle">${front?'Frente al lente':'De perfil · 90°'}</text></svg>`;
+ // La escena muestra la preparación de pie antes de iniciar la vertical.
+ const standing=front?`
+ <g transform="translate(275 23)">
+ <path fill="#c47b55" d="M-6 17l1 12 14 1-3-18Z"/>
+ <path fill="#efa67a" d="M-9 6l-1 5-3 4 3 1q0 9 9 6l8-6 2-11Z"/>
+ <path fill="#222334" d="M-10 9Q-15 3-8 1Q8-5 11 6L8 18 2 16 1 11-3 13-4 7Z"/>
+ <circle cx="-7" cy="12" r="1"/><path d="M-17 12h-37l7-5m-7 5 7 5" fill="none" stroke="#ffbf84" stroke-width="2"/>
+ <path fill="#b7674e" d="M-9 90L4 91 1 119-4 150H-10L-11 121Z"/>
+ <path fill="#efab80" d="M-1 88L11 90 9 121Q12 129 7 150H1L-1 121Z"/>
+ <path fill="#163b64" d="M-14 70L11 69Q17 82 11 104L-13 103Z"/>
+ <path fill="#407bc4" d="M-7 74L12 72 11 104H-5Z"/>
+ <path fill="#ff8639" d="M-4 24Q11 20 13 34L10 54 14 76H-14L-12 57Q-20 37-4 24Z"/>
+ <path fill="#ed976a" d="M-4 41H7L5 60-3 84-3 94Q-10 93-9 84L-5 57Z"/>
+ <path fill="#ffaf62" d="M-6 43Q-8 23 4 27Q11 28 9 44Z"/>
+ <path fill="#ecf6ff" d="M-12 146H-4V154H-23Q-23 150-12 146M0 146H8V154H-10Q-10 151 0 146"/>
+ </g>`:`
+ <g transform="translate(269 23)">
+ <path fill="#cc7651" d="M-5 18V29H5V18Z"/>
+ <path fill="#f5b284" d="M-10 7Q-10 23 0 23Q10 23 10 7Z"/>
+ <path fill="#242434" d="M-9 14Q-16 4-8 1Q-2-3 4 0Q15-1 9 14L6 7-5 8Z"/>
+ <path d="M-5 12h1m8 0h1" stroke="#192535" stroke-width="2" stroke-linecap="round"/>
+ ${[1,-1].map(d=>`<g transform="scale(${d} 1)">
+ <path fill="#e9996d" d="M15 39L25 38 26 60 25 83Q29 94 21 95L19 83 17 61Z"/>
+ <path fill="#f6b386" d="M3 95H17L16 118Q20 126 15 144L16 151H9L7 130 6 118Z"/>
+ <path fill="#e1effa" d="M8 146L17 146Q26 152 23 154H7Z"/>
+ <path fill="#3b76b5" d="M-1 72L16 71 19 104 3 104 0 88Z"/>
+ <path fill="#ff903d" d="M-1 29L6 24Q24 26 25 32L28 44 16 47 14 61 17 77H-1Z"/>
+ <path fill="#d9622a" d="M17 39L14 61 17 76H9Z"/>
+ </g>`).join('')}
+ </g>`;
+ const setup=`<svg class="setup" viewBox="0 0 340 213" role="img" aria-label="Teléfono a 3–4 metros, lente horizontal a la altura de tu cadera. ${front?'Frente al lente':'Tu hombro apunta al teléfono'}">
+ <defs><linearGradient id="room" x2="0" y2="1"><stop stop-color="#10243b"/><stop offset="1" stop-color="#234465"/></linearGradient>
+ <linearGradient id="beam"><stop stop-color="#63e1fb" stop-opacity=".4"/><stop offset="1" stop-color="#63e1fb" stop-opacity=".04"/></linearGradient></defs>
+ <rect width="340" height="213" fill="url(#room)"/>
+ <path d="M0 165H340V213H0Z" fill="#0e243b"/><path d="M0 165H340M0 180H340M0 201H340M92 165L42 213M166 165V213M236 165L296 213" fill="none" stroke="#33526c"/>
+ <path d="M52 98L274 7V183Z" fill="url(#beam)" stroke="#7adcf74a"/>
+ <ellipse cx="270" cy="177" rx="41" ry="5" fill="#08192d"/>
+ <path d="M46 118V178M22 177L46 127 70 177" fill="none" stroke="#b0cadd" stroke-width="4" stroke-linecap="round"/>
+ <rect x="32" y="84" width="21" height="40" rx="5" stroke="#d0e9fb" stroke-width="2" fill="#08182b"/>
+ <rect x="35" y="88" width="13" height="30" rx="2" fill="#446886"/>
+ <path d="M45 79V58" stroke="#90dff2" stroke-dasharray="3 3"/>
+ <path d="M58 98H242" stroke="#72efff" stroke-width="2" stroke-dasharray="5 4"/>
+ <path d="M230 91L242 98 230 105" stroke="#72efff" stroke-width="3" fill="none"/>
+ <circle cx="53" cy="98" r="6" stroke="#83eaff" stroke-width="3" fill="#12253e"/>
+ ${standing}
+ <path d="M46 193H137M202 193H270M52 188L46 193 52 198M264 188L270 193 264 198" stroke="#bdd3e4" stroke-width="1.5" fill="none"/>
+ <g fill="white" text-anchor="middle" font-weight="700" font-size="14">
+ <text x="45" y="50">Móvil</text><text x="270" y="17" fill="#ffbf84">Tú</text>
+ <text x="145" y="88" fill="#a0f6ff">Altura de la cadera</text><text x="169" y="198" font-size="16">3–4 m</text></g>
+ </svg>`;
+ const example=(type,label,transform)=>{
+  const good=type==='ok',edge=type==='top'?0:210;
+  const hue=good?'#18865d':'#cf394d';
+  return `<figure class="sample sample-${type}"><svg viewBox="0 0 180 210" role="img" aria-label="${g.t} ${front?'de frente':'de perfil'} · ${label}">
+  <rect width="180" height="210" fill="#e6eff5"/>
+  <g transform="${transform}"><path d="M-60 190H240V300H-60Z" fill="#b6cad9"/><ellipse cx="90" cy="190" rx="51" ry="3" fill="#99b2c4"/>${person}${props}</g>
+  ${good?'<path d="M10 30V10H30M150 10H170V30M10 180V200H30M150 200H170V180" stroke="#19845e" stroke-width="4" fill="none"/>':
+  `<rect y="${edge?183:0}" width="180" height="27" fill="#fa364e44"/><path d="M0 ${edge?201:9}h180" stroke="${hue}" stroke-width="5" stroke-dasharray="9 6"/>`}
+  <circle cx="27" cy="41" r="18" fill="${hue}"/>
+  <path d="${good?'M18 41L25 48 37 34':'M19 33L35 49M35 33L19 49'}" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><figcaption>${label}</figcaption></figure>`
+ };
+ const topLabel=hand?'Sin pies':key==='pull'?'Sin barra':'Sin cabeza';
+ const bottomLabel=hand?'Sin manos':key==='push'?'Sin apoyo':'Sin pies';
+ const upper={push:120,dip:25,squat:78,lunge:78,pull:14,hand:17}[key]||36;
+ const lower=key==='dip'?150:188;
+ const setupText=front?'Mira al móvil de frente. Centra la cadera en la imagen.':'Gira de lado. Deja un hombro hacia el móvil.';
  return `<div class="angles"><button data-angle="side" aria-pressed="${!front}">De lado · 90°</button>${['push','dip'].includes(key)?'':'<button data-angle="front" aria-pressed="'+front+'">De frente · 0°</button>'}</div>
- <div class="shots"><section><strong>1 · Desde arriba</strong>${plan}<p>${axis} ${hand?'Hazlo antes de invertirte.':''}</p></section>
- <section><strong>2 · Así te ve la cámara</strong><svg viewBox="0 0 180 210" role="img" aria-label="${g.t} ${front?'de frente':'de perfil'} con todo el cuerpo dentro de la imagen"><rect width="180" height="210" fill="#e2edf6"/><path d="M0 190H180V210H0Z" fill="#c4d8e9"/><path d="M8 25V8H25M155 8H172V25M8 185V202H25M155 202H172V185" fill="none" stroke="#507490" stroke-width="2"/>${person}${props}</svg><p>Lente a la altura de ${height}. Apunta a ${target} sin inclinar el móvil.</p></section></div>
- <p class="frameTip">${hand?'Deja espacio debajo de las manos y por encima de los pies. '+(front?'Comprueba la simetría de brazos y piernas.':'Debe verse el perfil completo, desde la muñeca hasta el tobillo.'):'Deja margen para todo el recorrido.'}</p>`
+ <div class="visualGuide">
+ <section><strong>1 · ${hand?'Antes de la vertical':'Coloca el móvil'}</strong>
+ ${hand?setup:plan}<p>${hand?setupText:axis+' Apunta a '+target+'.'}</p></section>
+ <section><strong>2 · Así se ve en pantalla</strong>
+ <div class="examples">${example('ok','Completo','translate(0 0)')}${example('top',topLabel,'translate(0 -'+(upper+(key==="push"?14:24))+')')}${example('bottom',bottomLabel,'translate(0 '+(key==="push"?35:238-lower)+')')}</div>
+ <p>${hand?'Si se cortan los pies o las manos, aleja el móvil.':(key==='push'?'Lente a 20–40 cm del suelo.':'Lente a la altura '+(height.startsWith('pecho')?'del ':'de la ')+height+'.')+' Deja margen para todo el movimiento.'}</p></section>
+ </div>
+ ${hand?`<details class="overhead"><summary>Ver desde arriba · ${front?'0°':'90°'}</summary>${plan}<p>${axis}</p></details>`:''}`
 }

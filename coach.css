@@ -1,15 +1,9 @@
 .angles,.liveControls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .angles button[aria-pressed=true],#liveStart{background:#ff9248;color:#10223a;border-color:transparent}
-.shots{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
-.shots section{background:var(--card);border-radius:14px;padding:12px}
-.shots svg{width:100%;display:block;border-radius:9px;margin:10px 0;height:auto}
-.shots section+section svg{height:215px;background:#e2edf6}
-.shots p,.frameTip{margin:0;line-height:1.45}
-.frameTip{padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:700px){
  #gNav{display:block;padding:8px 14px}#gNav select{width:100%}
- #gBody{padding:12px 14px 48px}.shots{grid-template-columns:1fr}
- .shots section+section svg{height:190px}.gtop{padding:8px 14px}
+ #gBody{padding:12px 14px 48px}
+ .gtop{padding:8px 14px}
  .angles button{padding:0 10px;font-size:14px}
 }
 #gBody summary{cursor:pointer;padding:14px 0;font-weight:600}
@@ -43,3 +37,26 @@
 #spin{width:100%;accent-color:var(--or)}
 #liveCam{height:100%}
 #liveStage{height:54vh}
+.visualGuide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+.visualGuide strong{display:block;font-size:16px;margin:0 0 7px}
+.visualGuide svg,.overhead svg{display:block;width:100%;border-radius:12px;overflow:hidden}
+.overhead svg{max-width:420px;margin:auto}
+#gBody .visualGuide p{margin:6px 0 0;line-height:1.35;font-size:14px}
+.examples{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.sample{margin:0;text-align:center}
+.sample svg{border:2px solid #ef8390}
+.sample.sample-ok svg{border-color:#28bf90}
+.sample figcaption{font-size:13px;font-weight:650;margin-top:4px}
+#gBody #gUse{color:#0a2037;background:#ff994d;width:100%;justify-content:center;margin-bottom:12px}
+#gBody details{border-top:1px solid var(--line)}
+#gBody summary{padding:10px 0}
+@media(max-width:880px){
+ .visualGuide{grid-template-columns:1fr}
+ .setup,.examples,.visualGuide section>svg{max-width:410px;margin:auto}
+}
+@media(max-width:700px){
+ .exerciseTitle{display:none}
+ #gBody .angles{margin:0 0 10px;gap:6px}
+ #gBody .angles button{flex:1;justify-content:center;padding:0 4px}
+ #gNav{padding:6px 14px}
+}
