@@ -193,11 +193,11 @@ function setMode(m){
   }
   analyze();
   if(st.demo&&st.showExample)setPlay(true);
-  try{localStorage.setItem('ct.mode',m)}catch(e){}
+  try{localStorage.setItem('ct.mode',m);localStorage.setItem('ct.sub',JSON.stringify(st.sub))}catch(e){}
 }
 CT.setMode=setMode;
 $('#discipline').onchange=e=>{setMode(e.target.value);e.target.value=st.mode};
-$('#sub').onchange=e=>{st.sub[st.mode]=e.target.value;analyze()};
+$('#sub').onchange=e=>{st.sub[st.mode]=e.target.value;try{localStorage.setItem('ct.sub',JSON.stringify(st.sub))}catch(_){}analyze()};
 $('#lim').onchange=e=>{const v=parseFloat(e.target.value);st.limit=v>0?v:null;try{localStorage.setItem('ct.lim',v||'')}catch(_){}analyze()};
 $('#view').onchange=e=>{st.viewSel=e.target.value;analyze()};
 
@@ -421,6 +421,7 @@ $('#cmpBtn').onclick=()=>{
 
 // ---------- inicio ----------
 try{const v=localStorage.getItem('ct.lim');if(v){$('#lim').value=v;st.limit=+v||null}}catch(e){}
+try{Object.assign(st.sub,JSON.parse(localStorage.getItem('ct.sub')||'{}'))}catch(e){}
 let start='hand';try{const m=localStorage.getItem('ct.mode');if(m&&MODES[m])start=m}catch(e){}
 setMode(start);
 })();

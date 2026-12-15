@@ -9,7 +9,7 @@ E = {
 "Pantalla completa":"Fullscreen","Salir de pantalla completa":"Exit fullscreen","Bien":"Good","Algo que corregir":"Something to fix","Fuera del ejercicio":"Outside the exercise",
 "Tú":"You","Cámara":"Camera","Móvil":"Phone","Línea de tiempo":"Timeline","Correcciones":"Corrections","Corrección principal":"Main correction","Repeticiones":"Reps",
 "Español":"Español","Tema":"Theme","Automático":"Automatic","Claro":"Light","Oscuro":"Dark","▶ Play":"▶ Play","❚❚ Pausa":"❚❚ Pause","−1 fotograma":"−1 frame","+1 fotograma":"+1 frame","Fotograma anterior":"Previous frame","Fotograma siguiente":"Next frame",
-"Reproducir":"Play","Pausa":"Pause","Velocidad":"Speed","Modo":"Mode","Disciplina":"Discipline","Ejercicio":"Exercise","Ejercicios":"Exercises","Periodo":"Period","Mes anterior":"Previous month","Mes siguiente":"Next month",
+"Reproducir":"Play","Pausa":"Pause","Favoritos":"Favorites","Favorito":"Favorite","☆ Marca tus favoritos en la Biblioteca":"☆ Star your favorites in the Library","Abrir la app en":"Open the app on","Última usada":"Last used","Velocidad":"Speed","Modo":"Mode","Disciplina":"Discipline","Ejercicio":"Exercise","Ejercicios":"Exercises","Periodo":"Period","Mes anterior":"Previous month","Mes siguiente":"Next month",
 # ---------- En vivo ----------
 "Activar cámara":"Start camera","Detener cámara":"Stop camera","Activando cámara":"Starting camera","Cámara apagada":"Camera off","Cámara frontal":"Front camera","Cámara trasera":"Rear camera",
 "Ajusta el encuadre":"Adjust your framing","En cuadro":"In frame","En cuadro · Esperando la vertical":"In frame · Waiting for the handstand","Esperando la vertical":"Waiting for the handstand",

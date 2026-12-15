@@ -307,3 +307,14 @@ body.trainingFocus{overflow:hidden}
 .transport #prev,.transport #next{width:48px;justify-content:center}
 .transport select#speed{width:auto!important;padding:0 26px 0 10px!important}
 .transport #export,.transport #saveBtn{flex:1 1 42%}
+
+/* v19 · personalización */
+.favRow{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;align-items:center}
+.favRow::-webkit-scrollbar{display:none}
+.favRow .star{flex:0 0 auto;color:#ff994d;font-size:16px;padding:0 4px 0 2px}
+.favRow button{flex:0 0 auto;height:32px;min-height:32px;padding:0 12px;border-radius:16px;font-size:14px;white-space:nowrap}
+.favRow button[aria-pressed=true]{background:var(--ink,#10223a);color:var(--bg,#fff);border-color:transparent}
+.favRow .favHint{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.favBtn{height:34px;min-height:34px;padding:0 12px;border-radius:17px;font-size:14px;white-space:nowrap}
+.favBtn[aria-pressed=true]{color:#ff994d;border-color:#ff994d}

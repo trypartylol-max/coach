@@ -3,6 +3,12 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-15 · v19 · Fase 3 (4/4) — Personalización (restauración: `restauracion/antes-favoritos` = 7642d93)
+- **Favoritos:** botón ☆/★ en cada ficha de la Biblioteca. Los favoritos aparecen como accesos rápidos arriba en Videos; un toque cambia de disciplina y ejercicio.
+- **Abrir la app en** (Ajustes): En vivo, Videos, Estudio, Progreso o la última usada.
+- La app recuerda el ejercicio elegido en cada disciplina (Calistenia, Rodilla).
+- Español e inglés. Probado en navegador; sin probar en iPhone.
+
 ## 2026-12-15 · v18 · Controles de reproducción compactos
 - En la pestaña Videos, los controles van en una sola fila: −1 · ▶/❚❚ · +1 · velocidad. Los nombres completos se mantienen en las etiquetas de accesibilidad.
 - Exportar y Guardar siguen debajo, sin cambios. Probado en navegador (español/inglés, móvil y escritorio); sin probar en iPhone.

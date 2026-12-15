@@ -132,7 +132,7 @@
   const ladder=e.reg.length||e.prog.length?`<h4>Progresiones y regresiones</h4><ol class="ladder">${e.reg.map(x=>`<li class="reg"><span>Más fácil</span>${x}</li>`).join('')}<li class="cur"><span>Este ejercicio</span>${CTGuide.summary(id).t||''}</li>${e.prog.map(x=>`<li class="prog"><span>Más difícil</span>${x}</li>`).join('')}</ol>`:'';
   const comp=e.comp?`<h4>Ejercicios compensatorios</h4><ul>${e.comp.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
   return `<div class="lcard">
-   <div class="lhead"><div><p class="lvl"><span class="dots">${dots}</span>${e.lvlTxt}</p></div></div>
+   <div class="lhead"><div><p class="lvl"><span class="dots">${dots}</span>${e.lvlTxt}</p></div>${(()=>{const on=!!window.CT.favs?.has(id);return `<button class="favBtn" data-fav="${id}" aria-pressed="${on}" aria-label="Favorito">${on?'★':'☆'}<span> Favorito</span></button>`})()}</div>
    ${e.physio?`<p class="lphys">Tu fisio o médico decide los ejercicios, la profundidad y la progresión. Esta ficha solo resume la técnica.</p>`:''}
    <h4>Músculos implicados</h4>
    <div class="lmus">${muscleMap(e)}<ul class="mleg"><li><i class="m1"></i><b>Principales:</b> ${e.main.map(k=>MUS[k]).join(', ')}</li><li><i class="m2"></i><b>Secundarios:</b> ${e.sec.map(k=>MUS[k]).join(', ')}</li></ul></div>
