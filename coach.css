@@ -318,3 +318,36 @@ body.trainingFocus{overflow:hidden}
 .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .favBtn{height:34px;min-height:34px;padding:0 12px;border-radius:17px;font-size:14px;white-space:nowrap}
 .favBtn[aria-pressed=true]{color:#ff994d;border-color:#ff994d}
+
+/* v20 · ajustes de presentación (móvil y escritorio) */
+/* Ajustes: los tres selectores de arriba con el mismo ancho */
+.langSel select{width:150px;flex:none}
+@media(max-width:650px){
+ /* En móvil, alineados con Objetivo/Frecuencia/Estilo */
+ #optionsLive .langSel{display:grid;grid-template-columns:1fr 1.7fr;gap:7px}
+ .langSel select{width:100%}
+ /* Zonas táctiles de al menos 44 px */
+ .transport .tp{height:44px;min-height:44px;flex:1 1 0!important}
+ .transport select#speed{flex:1.4 1 0!important}
+ .favRow button{height:40px;min-height:40px;border-radius:20px}
+ .favBtn{height:40px;min-height:40px;border-radius:20px}
+}
+/* Videos: controles alineados a la izquierda como el resto de la barra */
+@media(min-width:651px){#bodyUI .bar>.transport{justify-content:flex-start}}
+/* Pantalla completa en vertical: la cámara ocupa el alto que queda, sin cortarse abajo */
+@media(orientation:portrait),(max-width:619px){
+ #live.immersive{display:flex;flex-direction:column}
+ #live.immersive>*{flex:none}
+ #live.immersive #liveStage:not([hidden]){flex:1 1 0;height:auto;min-height:180px}
+ #live.immersive:has(#reviewLive:not([hidden])) #liveStage{flex:none}
+}
+/* Escritorio: mientras se espera el permiso de cámara no hay imagen; sin columna vacía a la izquierda */
+@media(orientation:landscape) and (min-width:620px){
+ #live:has(#setupLive[hidden]):has(#liveStage[hidden]){display:block}
+ #live:not(.immersive):has(#setupLive[hidden]):has(#liveStage[hidden]){max-width:620px}
+ #live.immersive:has(#setupLive[hidden]):has(#liveStage[hidden]){padding-inline:max(12px,calc(50% - 310px))}
+ #live:has(#setupLive[hidden]):has(#liveStage[hidden]) .launch{margin:12px 0}
+ #live:has(#setupLive[hidden]):has(#liveStage[hidden]) #breakBar{margin:8px 0 12px}
+}
+/* Pantallas muy anchas: aprovechar más ancho */
+@media(min-width:1800px){.wrap{max-width:1360px}}
