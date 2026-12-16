@@ -3,6 +3,16 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-16 · v20 · Vista en móvil y escritorio (solo presentación)
+- **Escritorio, En vivo:** mientras se espera el permiso de cámara la columna de la imagen quedaba vacía y los controles se veían angostos a la derecha. Ahora van centrados en una sola columna.
+- **Pantalla completa en vertical:** la cámara ocupa el alto que queda y ya no se corta por abajo (la leyenda queda visible).
+- **Videos:** en móvil, los botones −1 · ▶ · +1 · velocidad miden 44 px de alto y llenan la fila (antes 36 px). En escritorio quedan alineados a la izquierda con el resto de la barra.
+- **Favoritos:** accesos rápidos y botón ☆ Favorito a 40 px de alto en móvil (antes 32–34 px).
+- **Ajustes:** Idioma, Tema y Abrir la app en con selectores del mismo ancho; en móvil alineados con Objetivo, Frecuencia y Estilo.
+- **Pantallas muy anchas (≥ 1800 px):** el contenido usa hasta 1360 px en vez de 1040 px.
+- Icono de pestaña en el navegador (antes daba error 404 por favicon.ico en la consola).
+- Motor, textos y estilo sin cambios. Probado en navegador (Chromium 390×844, 1440×900 y 2560×1400; español e inglés); sin probar en iPhone.
+
 ## 2026-12-15 · Licencias
 - Nuevo `LICENSE` (MIT) para el código propio de Coach.
 - Nuevo `THIRD_PARTY_NOTICES.md` y `LICENSES/Apache-2.0.txt`: avisos de MediaPipe Pose y Closure Library (Apache 2.0) y de las fuentes Inter y Outfit (OFL).
