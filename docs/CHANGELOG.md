@@ -3,6 +3,9 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-25 · v21 · Icono nuevo
+- La parada de manos, más gruesa y sobre fondo naranja, para distinguirla de las otras apps. Fuente: `tools/icono.svg` (reemplaza a `tools/icons.py`). Probado en navegador; sin probar en iPhone.
+
 ## 2026-12-16 · v20 · Vista en móvil y escritorio (solo presentación)
 - **Escritorio, En vivo:** mientras se espera el permiso de cámara la columna de la imagen quedaba vacía y los controles se veían angostos a la derecha. Ahora van centrados en una sola columna.
 - **Pantalla completa en vertical:** la cámara ocupa el alto que queda y ya no se corta por abajo (la leyenda queda visible).
