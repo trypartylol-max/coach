@@ -254,6 +254,35 @@ CT.track=image=>serial(async()=>{
  return latest
 });
 CT.pause=()=>setPlay(false);
+// Rápido: reproduce el video (sin saltos) y analiza el fotograma que toque cada vez; la velocidad de
+// reproducción se ajusta para obtener ~`rate` muestras por segundo de video.
+function playThrough(dur,rate,cg,cv,onProg){
+  return new Promise((res,rej)=>{
+    const got=[],pms=[];let busy=false,done=false,R=.5,watch;
+    const finish=()=>{if(done)return;done=true;clearInterval(watch);vid.pause();res(got.slice())};
+    const fail=e=>{if(done)return;done=true;clearInterval(watch);vid.pause();rej(e)};
+    const onFrame=(now,meta)=>{
+      if(done)return;
+      const mt=meta.mediaTime;
+      if(cancel||mt>=dur-.001){finish();return}
+      if(!busy){
+        busy=true;cg.drawImage(vid,0,0,cv.width,cv.height);const t1=performance.now();
+        CT.track(cv).then(l=>{
+          if(done)return;got.push({t:mt,l});pms.push(performance.now()-t1);busy=false;
+          if(pms.length%5===0){const p=pms.slice(-5).reduce((a,b)=>a+b,0)/5;R=Math.max(.1,Math.min(4,1000/p/rate*.9));vid.playbackRate=R}
+          onProg(mt);
+        },fail);
+      }
+      vid.requestVideoFrameCallback(onFrame);
+    };
+    vid.addEventListener('ended',finish,{once:true});
+    seekFrame(0).then(()=>{
+      vid.muted=true;vid.playbackRate=R;vid.requestVideoFrameCallback(onFrame);
+      watch=setInterval(()=>{if(!done&&vid.paused&&!vid.ended)vid.play().catch(()=>{})},1000);
+      return vid.play();
+    }).catch(fail);
+  });
+}
 async function seekFrame(t){
   if(vid.readyState>=2 && Math.abs(vid.currentTime-t)<.0001 && !vid.seeking)return;
   const wait=once(vid,'seeked');vid.currentTime=t||.0001;await wait;
@@ -282,18 +311,43 @@ $('#file').addEventListener('change',async e=>{
     // fotograma reducido (lado largo ≤640 px) y salto al siguiente mientras se detecta el actual
     const sc=Math.min(1,640/Math.max(st.dims.w,st.dims.h)),cv=document.createElement('canvas');
     cv.width=Math.round(st.dims.w*sc);cv.height=Math.round(st.dims.h*sc);const cg=cv.getContext('2d');
-    let next=seekFrame(0);
-    for(let k=0;k<total&&!cancel;k++){
-      const t=k/rate;await next;
-      cg.drawImage(vid,0,0,cv.width,cv.height);
-      next=k+1<total?seekFrame((k+1)/rate):Promise.resolve();
-      const latest=await CT.track(cv);
-      out.push(latest?latest.map(q=>({x:q.x*st.dims.w,y:q.y*st.dims.h,v:q.visibility})):null);
-      n++;bar.style.width=(n/total*100)+'%';
-      if(n%5===0){const el=(performance.now()-t0)/1000,eta=el/n*(total-n);status(`Analizando ${fmt(t)} / ${fmt(dur)} · faltan ~${eta>90?Math.round(eta/60)+' min':Math.round(eta)+' s'}`)}
+    const toLm=l=>l?l.map(q=>({x:q.x*st.dims.w,y:q.y*st.dims.h,v:q.visibility})):null;
+    const fast=CT.fastVideo();
+    const prog_=(t,done)=>{bar.style.width=(done*100)+'%';const el=(performance.now()-t0)/1000;if(done>.03){const eta=el/done*(1-done);status(`Analizando ${fmt(t)} / ${fmt(dur)} · faltan ~${eta>90?Math.round(eta/60)+' min':Math.round(eta)+' s'}`)}};
+    let samples=null;
+    if(fast&&'requestVideoFrameCallback' in HTMLVideoElement.prototype){
+      try{samples=await playThrough(dur,rate,cg,cv,t=>prog_(t,t/dur))}catch(err){CT.perf.errors.push('reproducción: '+(err&&err.message||err));samples=null;if(!pose)throw err}
+      vid.playbackRate=1;
     }
-    await next.catch(()=>{});
-    CT.perf.video={frames:n,secs:(performance.now()-t0)/1000,size:st.dims.w+'×'+st.dims.h,fps:rate};
+    if(samples){
+      // pasa las muestras (irregulares) a la rejilla fija de `rate` fps
+      let j=0;const tol=Math.max(.6,4/rate);
+      const lerp=(A,B,f)=>A.map((p,i)=>({x:p.x+(B[i].x-p.x)*f,y:p.y+(B[i].y-p.y)*f,z:p.z,visibility:Math.min(p.visibility,B[i].visibility)}));
+      for(let k=0;k<total;k++){
+        const t=k/rate;
+        while(j+1<samples.length&&samples[j+1].t<=t)j++;
+        const A=samples[j],B=samples[j+1];
+        if(cancel&&(!samples.length||t>samples[samples.length-1].t+tol))break;
+        let l=null;
+        if(A&&B&&A.t<=t&&A.l&&B.l&&B.t-A.t<=2*tol)l=lerp(A.l,B.l,(t-A.t)/((B.t-A.t)||1));
+        else{const N=A&&B?(Math.abs(A.t-t)<=Math.abs(B.t-t)?A:B):(A||B);if(N&&Math.abs(N.t-t)<=tol)l=N.l}
+        out.push(toLm(l));n++;
+      }
+      CT.perf.videoMode='reproducción';
+    }else{
+      CT.perf.videoMode='saltos';
+      let next=seekFrame(0);
+      for(let k=0;k<total&&!cancel;k++){
+        const t=k/rate;await next;
+        cg.drawImage(vid,0,0,cv.width,cv.height);
+        next=k+1<total?seekFrame((k+1)/rate):Promise.resolve();
+        const latest=await CT.track(cv);
+        out.push(toLm(latest));
+        n++;if(n%3===0)prog_(t,n/total);
+      }
+      await next.catch(()=>{});
+    }
+    CT.perf.video={frames:n,secs:(performance.now()-t0)/1000,size:st.dims.w+'×'+st.dims.h,fps:rate,modo:CT.perf.videoMode};
     prog.style.display='none';$('#cancel').hidden=true;
     st.frames=out;st.rate=rate;analyze();
     status((cancel?'Análisis detenido: muestro lo analizado. ':'Listo. ')+(vid.duration>md.maxDur?`Analicé los primeros ${fmt(md.maxDur)}. `:'')+'Dale a Play o toca una corrección para saltar a ese momento.');

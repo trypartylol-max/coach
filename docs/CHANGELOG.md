@@ -3,6 +3,15 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-27 · v22 · Videos más rápidos
+- Modo Rápido (por defecto): reproduce el video y analiza sobre la marcha en vez de saltar fotograma a fotograma; interpola a 10 fps. Video de prueba de 22 s en ordenador sin GPU: 171 s → 66 s (≈2,6×) con el mismo resultado (19,1 s; 20 % frente a 21 %; misma corrección principal). Detallado (15 fps, saltos) en Ajustes.
+- Probado y descartado: modelo ligero (≈3,9×), porque cambiaba la corrección principal.
+- Sin medir en iPhone.
+
+## 2026-12-27 · v21 · Intentos de En vivo grabados
+- Cada intento de ≥1 s se guarda en el dispositivo (imágenes con puntos y corrección, sin audio; hasta 30 intentos, 30 s cada uno). Se ven en Progreso → Handstand en vivo. No entran en la copia de seguridad.
+- Subir un video ya no falla en silencio; si el detector no responde en 12 s, se reinicia.
+
 ## 2026-12-25 · v21 · Icono nuevo
 - La parada de manos, más gruesa y sobre fondo naranja, para distinguirla de las otras apps. Fuente: `tools/icono.svg` (reemplaza a `tools/icons.py`). Probado en navegador; sin probar en iPhone.
 
