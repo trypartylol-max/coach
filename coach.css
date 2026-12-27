@@ -380,7 +380,7 @@ body.duoOn [role=tabpanel]{animation:none}
 #videoReview.duo{position:fixed;inset:0;z-index:60;background:#0a1320;color:#fff;display:flex;flex-direction:column;gap:6px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 #videoReview.duo.rot{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0;padding:max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-top))}
 #videoReview.duo>*{margin:0}
-#videoReview.duo>:not(.stages,.now,.tlwrap,.duoBar){display:none}
+#videoReview.duo>:not(.stages,.now,.tlwrap,.duoBar,.duoNote){display:none}
 #bodyUI #videoReview.duo .stages{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:6px}
 #videoReview.duo .panel{min-height:0;height:100%}
 #videoReview.duo .box{aspect-ratio:auto!important;height:100%;max-height:none}
@@ -395,3 +395,27 @@ body.duoOn [role=tabpanel]{animation:none}
 .duoBar button{height:36px;min-height:36px;width:38px;padding:0;font-size:14px;justify-content:center;text-align:center;background:#1b2a40;color:#fff;border-color:#33455f}
 .openVid{min-height:40px;font-size:14px}
 #histList .openVid,#histList .del{grid-column:1/-1;width:100%;justify-content:center;text-align:center}
+
+/* v24 */
+#newVersion{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:70;min-height:48px;justify-content:center;text-align:center;background:#ff994d;color:#10223a;border:0;font-weight:600;box-shadow:0 6px 24px #0006}
+
+.duoNote{display:none}
+#videoReview.duo .duoNote:not([hidden]){display:block;position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(560px,80%);z-index:3;background:#ff994d;color:#10223a;border-radius:12px;padding:8px 14px;font-size:14px;line-height:1.3;text-align:center}
+/* v24 · iPhone girado: cabecera compacta en todas las pestañas y comparación siempre lado a lado */
+@media(orientation:landscape) and (max-height:500px){
+ body .mast{position:absolute;right:max(4px,env(safe-area-inset-right));top:4px;z-index:14}
+ body .mast h1{display:none}
+ body .mast .wrap{padding:0}
+ body .mast #gOpen{font-size:12px;padding-inline:7px}
+ body .mainTabs{padding-right:calc(123px + env(safe-area-inset-right));padding-left:env(safe-area-inset-left)}
+ body .mainTabs .wrap{padding:4px;gap:1px}
+ #bodyUI{padding-top:4px}
+ #bodyUI .stages{grid-template-columns:1fr 1fr;gap:8px}
+ #bodyUI .stages .box{aspect-ratio:auto!important;height:calc(100dvh - 76px);max-height:none}
+ #bodyUI .transport #export,#bodyUI .transport #saveBtn{flex:1 1 150px;height:36px;min-height:36px;padding:0 10px;font-size:14px;justify-content:center;text-align:center}
+ #duoOpen{min-height:40px}
+}
+#videoReview.duo .now{flex-direction:row;align-items:flex-start;justify-content:flex-start}
+#videoReview.duo .now .cue{display:block}
+#videoReview.duo .now .more{position:static;flex:0 0 auto}
+@media(orientation:landscape) and (max-height:500px){body .mast,body:has(#live:not([hidden])) .mast{position:fixed}}

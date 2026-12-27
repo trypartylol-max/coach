@@ -3,6 +3,11 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-27 · v24 · La app se actualiza sola
+- Al abrirla o volver a ella busca una versión nueva y se recarga; si hay un video, cámara o análisis en marcha, muestra el botón «Versión nueva lista · Actualizar».
+- iPhone girado: cabecera compacta en todas las pestañas, comparación siempre lado a lado y pantalla completa automática también si ya estaba girado al terminar el análisis.
+- Los intentos en vivo de menos de 1 s (pérdidas de seguimiento) ya no cuentan en el historial de En vivo.
+
 ## 2026-12-27 · v23 · Análisis más rápido, figura nueva, pantalla completa y videos en el historial (restauración: `restauracion/antes-v23` = 7d07232)
 - **Velocidad:** el modo Rápido toma ~5 muestras por segundo (7 en Calistenia y Rodilla) e interpola a 10 fps. Video de prueba de 22 s en ordenador sin GPU: 171 s (v20) → 66 s (v22) → 36–38 s, con la misma corrección principal (19,0 s y 17–19 % frente a 19,1 s y 21 %). Sin medir en iPhone.
 - **Videos trabados:** «Detener» responde siempre; límite de tiempo en saltos, carga del modelo y primera detección; si no llegan fotogramas se cambia de método. Antes un video atascado dejaba la app «ocupada» y bloqueaba el siguiente.

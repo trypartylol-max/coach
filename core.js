@@ -272,7 +272,7 @@ CT.openAnalysis=async a=>{
   $('#boxL').style.aspectRatio=$('#boxR').style.aspectRatio=a.dims.w+'/'+a.dims.h;
   if(a.sub)st.sub[a.mode]=a.sub;st.viewSel=$('#view').value=a.viewSel||'auto';
   setMode(a.mode);st.saved=true;render();
-  status('Video del historial.');seek(0);
+  status('Video del historial.');seek(0);CT.onAnalyzed?.('');
 };
 // Rápido: reproduce el video (sin saltos) y analiza el fotograma que toque cada vez; la velocidad de
 // reproducción se ajusta para obtener ~`sps` muestras por segundo de video (el resto se interpola).
@@ -391,7 +391,7 @@ $('#file').addEventListener('change',async e=>{
     status((cancel?'Análisis detenido: muestro lo analizado. ':'Listo. ')+(vid.duration>md.maxDur?`Analicé los primeros ${fmt(md.maxDur)}. `:'')+'Dale a Play o toca una corrección para saltar a ese momento.');
     const fh=window.CTFigure?CTFigure.feetHidden(st):0;
     if(!cancel&&st.mode!=='dj'&&fh>.25)status(`Listo, pero en el ${Math.round(fh*100)}% del video no se ven los pies y la corrección de piernas no es fiable. Aleja el teléfono para que entres entero.`);
-    seek(0);
+    seek(0);st.loading=false;if(!cancel)CT.onAnalyzed?.(fh>.25&&st.mode!=='dj'?$('#status').textContent:'');
   }catch(err){
     prog.style.display='none';$('#cancel').hidden=true;
     CT.perf.errors.push('video: '+(err&&err.message||err));

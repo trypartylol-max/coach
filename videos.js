@@ -48,6 +48,10 @@
   if(!a&&!phone()&&document.fullscreenEnabled)box.requestFullscreen?.().catch(()=>{})}
  function leave(){if(!on)return;on=auto=false;box.classList.remove('duo','rot');document.body.classList.remove('duoOn');if(document.fullscreenElement===box)document.exitFullscreen().catch(()=>{});CT.refreshVideo()}
  btn.onclick=()=>enter(false);
+ // si el teléfono ya está girado al terminar el análisis, se abre directamente
+ const note=document.createElement('p');note.className='duoNote';note.hidden=true;box.append(note);let nt;
+ CT.onAnalyzed=msg=>{if(land.matches&&phone()&&CT.page==='bodyUI')enter(true);clearTimeout(nt);note.textContent=msg||'';note.hidden=!msg;if(msg)nt=setTimeout(()=>note.hidden=true,8000)};
+ note.onclick=()=>note.hidden=true;
  bar.onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(!c)return;
   if(c==='close')leave();
   else if(c==='speed'){const s=$('#speed');s.selectedIndex=(s.selectedIndex+1)%s.options.length;s.dispatchEvent(new Event('change'))}

@@ -27,7 +27,7 @@
   return ({tech:short,kind:'Vamos, '+short,calm:'Con calma, '+short,strict:'Ahora, '+short})[$('#styleCoach').value]
  }
  function progress(){
-  const list=history.filter(x=>x.view===$('#progressAngle').value);
+  const list=history.filter(x=>x.view===$('#progressAngle').value&&x.sec>=1); // <1 s = pérdida de seguimiento
   const today=list.filter(x=>new Date(x.date).toDateString()===new Date().toDateString());
   const recent=list.slice(-10),counts={};
   recent.forEach(x=>x.issues.forEach(k=>counts[k]=(counts[k]||0)+1));
@@ -126,7 +126,7 @@
   $('#attemptPanel').hidden=false;
   $('#attemptPhase').textContent='Descanso · Intento '+run.count+' · '+sec.toFixed(1)+' s · '+Math.round(pct)+'% en línea';
   $('#attemptSummary').textContent=summary;
-  if($('#memory').checked){
+  if($('#memory').checked&&sec>=1){
    history.push(item);history=history.slice(-200);progress();
    try{localStorage.setItem(storage,JSON.stringify(history))}catch{$('#pattern').textContent='No se pudo guardar en este dispositivo.'}
   }
