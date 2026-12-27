@@ -200,7 +200,7 @@
    $('#liveStage').hidden=false;camera.srcObject=stream;camera.muted=true;
    msg.textContent='Preparando el detector…';await camera.play();
    if(session!==s)return;
-   await CT.preparePose();if(session!==s)return;
+   await CT.preparePose();await CT.resetPose();if(session!==s)return;
    const set=track.getSettings?.()||{};
    CT.perf.live={t0:performance.now(),frames:0,secs:0,cam:(set.width||camera.videoWidth)+'×'+(set.height||camera.videoHeight)+(set.frameRate?' a '+Math.round(set.frameRate)+' fps':'')+(set.facingMode?' · '+set.facingMode:'')};
    CT.wake?.on('camara');

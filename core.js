@@ -219,6 +219,7 @@ function makeDemo(){
 // ---------- pose (MediaPipe, todo en el navegador) ----------
 let pose=null,latest=null;
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('script'));document.body.appendChild(s)})}
+CT.fastVideo=()=>{try{return localStorage.getItem('coach.video.speed')!=='normal'}catch(e){return true}};
 CT.perf=CT.perf||{};CT.perf.ms=[];CT.perf.errors=CT.perf.errors||[];
 async function getPose(){
   if(pose)return pose;
@@ -239,11 +240,16 @@ function serial(job){
  return task
 }
 CT.preparePose=()=>serial(getPose);
+CT.resetPose=()=>serial(async()=>{const m=await getPose();try{m.reset&&m.reset()}catch(e){}});
 CT.track=image=>serial(async()=>{
  const model=await getPose();
  latest=null;
  const t0=performance.now();
- await model.send({image});
+ // vigilante: si el detector se cuelga (pasa en iPhone tras usar la cámara), se reinicia en vez de bloquear todo
+ let to;const hang=new Promise((_,ko)=>{to=setTimeout(()=>ko(new Error('detector colgado')),12000)});
+ try{await Promise.race([model.send({image}),hang])}
+ catch(err){CT.perf.errors.push('detector: '+(err&&err.message||err));try{model.close&&model.close()}catch(_){}pose=null;throw err}
+ finally{clearTimeout(to)}
  const ms=CT.perf.ms;ms.push(performance.now()-t0);if(ms.length>120)ms.shift();
  return latest
 });
@@ -254,35 +260,47 @@ async function seekFrame(t){
 }
 let cancel=false;
 $('#file').addEventListener('change',async e=>{
-  const file=e.target.files[0];e.target.value='';if(!file||st.exporting||st.live||st.loading)return;st.loading=true;
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  if(st.loading){status('Todavía se está analizando el video anterior. Toca «Detener» o espera.');return}
+  if(st.exporting){status('Espera a que termine la exportación.');return}
+  if(st.live){status('Apaga la cámara de En vivo antes de subir un video.');return}
+  st.loading=true;
   setPlay(false);cancel=false;
   const prog=$('#prog'),bar=prog.firstElementChild;
   try{
-    await CT.preparePose();
+    await CT.preparePose();await CT.resetPose();
     if(vid.src)URL.revokeObjectURL(vid.src);
     vid.src=URL.createObjectURL(file);
-    await once(vid,'loadedmetadata');
+    await Promise.race([once(vid,'loadedmetadata'),new Promise((_,ko)=>setTimeout(()=>ko(new Error('video')),20000))]).catch(err=>{status('No pude abrir este video. Prueba con otro o grábalo de nuevo.');throw err});
     st.dims={w:vid.videoWidth,h:vid.videoHeight};
     $('#boxL').style.aspectRatio=$('#boxR').style.aspectRatio=st.dims.w+'/'+st.dims.h;
     st.demo=false;st.file=file;$('#demoNote').hidden=true;
-    const md=mode(),dur=Math.min(vid.duration,md.maxDur),rate=md.rate(dur),out=[];
+    const md=mode(),dur=Math.min(vid.duration,md.maxDur),out=[];
+    let rate=md.rate(dur);if(CT.fastVideo()&&rate>10)rate=10;
     prog.style.display='block';$('#cancel').hidden=false;
     const t0=performance.now();let n=0;const total=Math.floor(dur*rate);
+    // fotograma reducido (lado largo ≤640 px) y salto al siguiente mientras se detecta el actual
+    const sc=Math.min(1,640/Math.max(st.dims.w,st.dims.h)),cv=document.createElement('canvas');
+    cv.width=Math.round(st.dims.w*sc);cv.height=Math.round(st.dims.h*sc);const cg=cv.getContext('2d');
+    let next=seekFrame(0);
     for(let k=0;k<total&&!cancel;k++){
-      const t=k/rate;await seekFrame(t);
-      const latest=await CT.track(vid);
+      const t=k/rate;await next;
+      cg.drawImage(vid,0,0,cv.width,cv.height);
+      next=k+1<total?seekFrame((k+1)/rate):Promise.resolve();
+      const latest=await CT.track(cv);
       out.push(latest?latest.map(q=>({x:q.x*st.dims.w,y:q.y*st.dims.h,v:q.visibility})):null);
       n++;bar.style.width=(n/total*100)+'%';
       if(n%5===0){const el=(performance.now()-t0)/1000,eta=el/n*(total-n);status(`Analizando ${fmt(t)} / ${fmt(dur)} · faltan ~${eta>90?Math.round(eta/60)+' min':Math.round(eta)+' s'}`)}
     }
-    CT.perf.video={frames:n,secs:(performance.now()-t0)/1000,size:st.dims.w+'×'+st.dims.h};
+    await next.catch(()=>{});
+    CT.perf.video={frames:n,secs:(performance.now()-t0)/1000,size:st.dims.w+'×'+st.dims.h,fps:rate};
     prog.style.display='none';$('#cancel').hidden=true;
     st.frames=out;st.rate=rate;analyze();
     status((cancel?'Análisis detenido: muestro lo analizado. ':'Listo. ')+(vid.duration>md.maxDur?`Analicé los primeros ${fmt(md.maxDur)}. `:'')+'Dale a Play o toca una corrección para saltar a ese momento.');
     seek(0);
   }catch(err){
     prog.style.display='none';$('#cancel').hidden=true;
-    status('No pude cargar el detector de pose en este navegador. Prueba en Chrome de escritorio.');
+    if(err&&err.message==='video'){}else status(pose===null&&CT.perf.modelMs?'El análisis se detuvo (el detector dejó de responder). Vuelve a subir el video.':'No pude cargar el detector de pose en este navegador. Prueba en Chrome de escritorio.');
   }finally{st.loading=false}
 });
 $('#cancel').onclick=()=>{cancel=true};

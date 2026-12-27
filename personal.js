@@ -40,6 +40,13 @@
  const sel=w.querySelector('select');sel.value=get(SK,'live');
  sel.onchange=()=>set(SK,sel.value);
 
+ // Ajustes → velocidad del análisis de videos
+ const vw=document.createElement('label');vw.className='langSel speedSel';
+ vw.innerHTML='Análisis de videos <select id="videoSpeedSel"><option value="fast">Rápido (10 fps)</option><option value="normal">Detallado (15 fps)</option></select>';
+ setTimeout(()=>w.after(vw),0);
+ const vs=vw.querySelector('select');vs.value=get('coach.video.speed','fast')==='normal'?'normal':'fast';
+ vs.onchange=()=>set('coach.video.speed',vs.value);
+
  // pestaña de inicio
  let start=get(SK,'live');if(start==='last')start=get(LK,'live');
  if(start!=='live'){const t=$('#tab-'+start);if(t)t.click()}

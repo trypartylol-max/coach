@@ -351,3 +351,24 @@ body.trainingFocus{overflow:hidden}
 }
 /* Pantallas muy anchas: aprovechar más ancho */
 @media(min-width:1800px){.wrap{max-width:1360px}}
+
+/* v21 · intentos grabados de En vivo */
+#liveClips h3{margin:14px 0 8px;font-size:17px}
+.clipList{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.clipList button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;min-height:72px;height:auto}
+.clipList img{width:56px;height:56px;object-fit:cover;border-radius:10px;background:var(--line);flex:0 0 auto}
+.clipList span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.clipList em{font-style:normal;font-size:14px;color:var(--mute)}
+.clipList small{font-size:13px}
+#clipDialog{width:min(520px,96vw);max-height:96dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--bg);color:var(--ink)}
+#clipDialog::backdrop{background:#0009}
+.clipHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.clipStage{background:#000;border-radius:12px;overflow:hidden;display:flex;justify-content:center}
+.clipStage img{max-width:100%;max-height:58dvh;display:block}
+.clipNote{min-height:44px;margin:8px 0 4px;font-size:15px;line-height:1.35}
+.clipNote[data-bad=true]{color:#e0493f}
+#clipSeek{width:100%}
+.clipCtl{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.clipSum{font-size:14px;color:var(--mute)}
+.clipDel{width:100%;margin-top:6px}
+#clipSpeed{min-width:84px}

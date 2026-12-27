@@ -121,6 +121,7 @@
   const prev=run.prev;run.prev=item;
   const trend=prev&&pct-prev.pct>5?'Mejoraste la línea. ':'';
   const summary=trend+(issue?issue.t+'. '+issue.c:'Buena línea. Sin errores repetidos.');
+  CT.liveLog?.save(item,summary,a);
   run.count++;
   $('#attemptPanel').hidden=false;
   $('#attemptPhase').textContent='Descanso · Intento '+run.count+' · '+sec.toFixed(1)+' s · '+Math.round(pct)+'% en línea';
@@ -162,6 +163,7 @@
    $('#attemptPanel').hidden=false;$('#attemptPhase').textContent='Intento '+(run.count+1)+' · En vertical';$('#attemptSummary').textContent=''
   }
   try{record(a,t,key,w,h)}catch{$('#autoReplay').checked=false;$('#soundInfo').textContent='Replay no disponible en este navegador.'}
+  try{CT.liveLog?.frame(a,t,key,w,h)}catch{}
   return key
  }
  function source(video){
