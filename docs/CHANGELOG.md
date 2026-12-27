@@ -3,6 +3,15 @@
 Formato: fecha · versión de caché (sw.js) · qué cambia · estado de validación.
 Estados: **validado en iPhone** · **probado en navegador** (Chromium, tamaño iPhone) · **sin probar**.
 
+## 2026-12-27 · v23 · Análisis más rápido, figura nueva, pantalla completa y videos en el historial (restauración: `restauracion/antes-v23` = 7d07232)
+- **Velocidad:** el modo Rápido toma ~5 muestras por segundo (7 en Calistenia y Rodilla) e interpola a 10 fps. Video de prueba de 22 s en ordenador sin GPU: 171 s (v20) → 66 s (v22) → 36–38 s, con la misma corrección principal (19,0 s y 17–19 % frente a 19,1 s y 21 %). Sin medir en iPhone.
+- **Videos trabados:** «Detener» responde siempre; límite de tiempo en saltos, carga del modelo y primera detección; si no llegan fotogramas se cambia de método. Antes un video atascado dejaba la app «ocupada» y bloqueaba el siguiente.
+- **Actualizaciones:** el modelo (~25 MB) se copia de la versión anterior en vez de descargarse otra vez.
+- **Postura corregida:** figura con volumen, centrada y a tamaño fijo, con proporciones estables e izquierda/derecha sin cruzar (figure.js). Solo dibujo: las reglas de corrección no cambian.
+- Aviso cuando no se ven los pies en más del 25 % del video.
+- **Pantalla completa** en Videos: tu video a la izquierda y la corrección a la derecha; se abre sola al girar el teléfono o con el botón (también con el giro bloqueado).
+- **Historial:** «Guardar en historial» guarda también el video (últimos 10, solo en el dispositivo, fuera de la copia de seguridad) y «Ver video» lo reabre sin analizar de nuevo.
+
 ## 2026-12-27 · v22 · Videos más rápidos
 - Modo Rápido (por defecto): reproduce el video y analiza sobre la marcha en vez de saltar fotograma a fotograma; interpola a 10 fps. Video de prueba de 22 s en ordenador sin GPU: 171 s → 66 s (≈2,6×) con el mismo resultado (19,1 s; 20 % frente a 21 %; misma corrección principal). Detallado (15 fps, saltos) en Ajustes.
 - Probado y descartado: modelo ligero (≈3,9×), porque cambiaba la corrección principal.

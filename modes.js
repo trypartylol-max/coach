@@ -91,6 +91,12 @@ const hand={
     const p=r.lm;
     if(r.front){
       const wl=p[15],wr=p[16];
+      if(r.body){ // medidas estables (figure.js): cuerpo recto, manos en su sitio, izquierda y derecha sin cruzarse
+        const b=r.body,by=(wl.y+wr.y)/2,cx=(wl.x+wr.x)/2,sg=b.sg,half=Math.max(b.sw/2,b.tor*.14),hw=half*.62,lg=half*.3;
+        const sy=by-b.arm,hy=sy-b.tor,ky=hy-b.th,ay=ky-b.sh,q=(d,y)=>P(cx+sg*d,y);
+        const g={15:q(-half*1.05,by),16:q(half*1.05,by),13:q(-half*1.03,by-b.arm/2),14:q(half*1.03,by-b.arm/2),11:q(-half,sy),12:q(half,sy),23:q(-hw,hy),24:q(hw,hy),25:q(-lg,ky),26:q(lg,ky),27:q(-lg*.75,ay),28:q(lg*.75,ay)};
+        return {map:g,lines:CON.filter(([a,c])=>g[a]&&g[c]).map(([a,c])=>[g[a],g[c]]),joints:Object.values(g),head:P(cx,sy+b.tor*.3),hr:b.tor*.2,guide:cx};
+      }
       const arm=(dist(p[15],p[13])+dist(p[13],p[11])+dist(p[16],p[14])+dist(p[14],p[12]))/2;
       const by=(wl.y+wr.y)/2,cx=(wl.x+wr.x)/2,half=Math.max(Math.abs(wl.x-wr.x)/2,arm*.15),sy=by-arm;
       const tor=dist(mid(p[11],p[12]),mid(p[23],p[24])),hw=Math.max(dist(p[23],p[24])/2,half*.6);
@@ -100,7 +106,7 @@ const hand={
       return {map:g,lines:CON.filter(([a,b])=>g[a]&&g[b]).map(([a,b])=>[g[a],g[b]]),joints:Object.values(g),head:P(cx,sy+arm*.28),hr:half*.42,guide:cx};
     }
     const s=r.s,S=p[s.S],E=p[s.E],W=p[s.W],I=p[s.I],H=p[s.H],K=p[s.K],A=p[s.A],up=(a,l)=>({x:a.x,y:a.y-l});
-    const e=up(W,dist(W,E)),sh=up(e,dist(E,S)),h=up(sh,dist(S,H)),k=up(h,dist(H,K)),a=up(k,dist(K,A));
+    const b=r.body,e=up(W,b?b.fa:dist(W,E)),sh=up(e,b?b.ua:dist(E,S)),h=up(sh,b?b.tor:dist(S,H)),k=up(h,b?b.th:dist(H,K)),a=up(k,b?b.sh:dist(K,A));
     return {map:{[s.W]:W,[s.E]:e,[s.S]:sh,[s.H]:h,[s.K]:k,[s.A]:a},lines:[[{x:W.x+r.fd*dist(W,I),y:W.y},W,e,sh,h,k,a]],joints:[W,e,sh,h,k,a],head:{x:sh.x-r.fd*dist(S,W)*.12,y:sh.y+dist(S,W)*.38},hr:Math.max(10,dist(S,W)*.2),guide:W.x};
   },
   user(r){if(r.front)return userLines(r.lm);const p=r.lm,s=r.s;return [[p[s.I],p[s.W],p[s.E],p[s.S],p[s.H],p[s.K],p[s.A]]]},

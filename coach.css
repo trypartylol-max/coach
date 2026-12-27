@@ -372,3 +372,26 @@ body.trainingFocus{overflow:hidden}
 .clipSum{font-size:14px;color:var(--mute)}
 .clipDel{width:100%;margin-top:6px}
 #clipSpeed{min-width:84px}
+/* v23 · comparación a pantalla completa y videos del historial */
+#duoOpen{width:100%;margin-top:8px}
+.duoBar{display:none}
+body.duoOn{overflow:hidden}
+body.duoOn [role=tabpanel]{animation:none}
+#videoReview.duo{position:fixed;inset:0;z-index:60;background:#0a1320;color:#fff;display:flex;flex-direction:column;gap:6px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#videoReview.duo.rot{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0;padding:max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-top))}
+#videoReview.duo>*{margin:0}
+#videoReview.duo>:not(.stages,.now,.tlwrap,.duoBar){display:none}
+#bodyUI #videoReview.duo .stages{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:6px}
+#videoReview.duo .panel{min-height:0;height:100%}
+#videoReview.duo .box{aspect-ratio:auto!important;height:100%;max-height:none}
+#videoReview.duo .now{position:static;height:auto;min-height:0;padding:0 4px;background:none;border:0;display:flex;gap:16px;overflow:hidden;color:#fff;box-shadow:none;font-size:14px;order:1;flex:0 0 40px}
+#videoReview.duo .now .cue{flex:1 1 0;min-width:0;padding:0;line-height:1.25}
+#videoReview.duo .now b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#videoReview.duo .now span{color:#c8d2e1;font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#videoReview.duo .tlwrap{padding:0 210px 0 0;order:2;flex:0 0 36px;width:100%;max-width:none}
+#videoReview.duo .tl{height:36px}
+#videoReview.duo .legend,#videoReview.duo .figs{display:none}
+#videoReview.duo .duoBar{display:flex;gap:4px;order:3;height:36px;margin-top:-42px;align-self:flex-end}
+.duoBar button{height:36px;min-height:36px;width:38px;padding:0;font-size:14px;justify-content:center;text-align:center;background:#1b2a40;color:#fff;border-color:#33455f}
+.openVid{min-height:40px;font-size:14px}
+#histList .openVid,#histList .del{grid-column:1/-1;width:100%;justify-content:center;text-align:center}

@@ -1,7 +1,7 @@
 // Panel de diagnóstico (Ajustes): recoge datos del dispositivo para validar la app en un iPhone real.
 // No envía nada: el informe solo se muestra y se copia al portapapeles si el usuario lo pide.
 (()=>{
- const $=CT.$, VERSION='v22 · videos más rápidos · 2026-12-27';
+ const $=CT.$, VERSION='v23 · figura nueva y pantalla completa · 2026-12-27';
  CT.version=VERSION;
  const host=$('#optionsLive');
  const box=document.createElement('section');box.id='diag';
@@ -56,7 +56,7 @@
   if(P.ms?.length)L.push('Detección por fotograma: media '+Math.round(avg(P.ms))+' ms · peor '+Math.round(Math.max(...P.ms))+' ms (últimas '+P.ms.length+')');
   if(P.live)L.push('En vivo: '+P.live.frames+' fotogramas en '+(P.live.secs).toFixed(0)+' s → '+(P.live.frames/Math.max(1,P.live.secs)).toFixed(1)+' fps'+(P.live.cam?' · cámara '+P.live.cam:''));
   else L.push('En vivo: aún no se ha usado la cámara en esta sesión');
-  if(P.video)L.push('Análisis de video: '+P.video.frames+' fotogramas en '+P.video.secs.toFixed(1)+' s → '+(P.video.frames/Math.max(.1,P.video.secs)).toFixed(1)+' fps · video '+P.video.size);
+  if(P.video)L.push('Análisis de video: '+P.video.frames+' fotogramas en '+P.video.secs.toFixed(1)+' s → '+(P.video.frames/Math.max(.1,P.video.secs)).toFixed(1)+' fps · video '+P.video.size+' de '+(P.video.dur||0).toFixed(1)+' s · '+P.video.modo+' · '+P.video.muestras+' detecciones');
   else L.push('Análisis de video: aún no se ha analizado ningún video');
   if(P.errors?.length)L.push('— Errores','· '+P.errors.slice(-6).join('\n· '));
   return L.join('\n');
